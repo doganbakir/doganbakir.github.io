@@ -3,7 +3,7 @@
   "short_name": "10 Aşama",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#f4f4e8",
   "theme_color": "#667a2b",
