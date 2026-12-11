@@ -1,1 +1,8 @@
-[]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.doganbakir.twa",
+        "sha256_cert_fingerprints": ["E4:6B:BD:0C:59:7D:4E:FD:5E:F8:EF:EF:B3:5C:E3:4B:40:D2:02:A2:3A:6F:13:A3:CE:4A:6D:5F:C3:12:BE:B4"]
+      }
+    }]
