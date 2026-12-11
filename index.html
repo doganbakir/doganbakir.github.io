@@ -43,13 +43,91 @@ label.chk input{width:20px;height:20px}
 </style>
 </head>
 <body>
-<div class="logo" role="img" aria-label="10 Aşama Puan Defteri"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 34)"><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(-18)" style="fill:var(--accl);stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(18)" style="fill:var(--accm);stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" style="fill:var(--acc);stroke:var(--bg);stroke-width:2"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="800" style="fill:var(--onacc)" font-family="system-ui,sans-serif">10</text></g></svg><div><div class="lt" style="color:var(--ink);text-shadow:3px 3px 0 var(--acc2)">10 <span style="color:var(--acc)">Aşama</span></div><div class="lt2">Puan Defteri</div></div></div>
+<div class="logo" id="logo" role="img" aria-label="10 Aşama Puan Defteri"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 34)"><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(-18)" style="fill:var(--accl);stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(18)" style="fill:var(--accm);stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" style="fill:var(--acc);stroke:var(--bg);stroke-width:2"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="800" style="fill:var(--onacc)" font-family="system-ui,sans-serif">10</text></g></svg><div><div class="lt" id="lt1" style="color:var(--ink);text-shadow:3px 3px 0 var(--acc2)">10 <span style="color:var(--acc)">Aşama</span></div><div class="lt2" data-t="bn2">Puan Defteri</div></div></div>
 <div id="tabs" class="tabs"></div>
 <div id="app"></div>
 <input type="file" id="fcam" accept="image/*" capture="user" style="display:none" onchange="pickPhoto(pi,this)">
 <input type="file" id="fgal" accept="image/*" style="display:none" onchange="pickPhoto(pi,this)">
-<div id="sheet" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:flex-end;justify-content:center;padding:14px;z-index:10" onclick="closePick()"><div class="card" style="width:100%;max-width:560px;margin:0" onclick="event.stopPropagation()"><div class="mut" style="margin-bottom:8px">Fotoğraf ekle</div><div class="row"><button class="p" style="flex:1" onclick="useCam()">📷 Kamera</button><button style="flex:1" onclick="useGal()">🖼 Galeri</button></div><div class="mut" style="margin-top:12px">Oyuncu rengi (soluk renk başkasında: dokunursan yer değiştirirsiniz)</div><div id="cols" class="row" style="margin-top:6px"></div><button style="width:100%;margin-top:12px" onclick="closePick()">İptal</button></div></div>
+<div id="sheet" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:flex-end;justify-content:center;padding:14px;z-index:10" onclick="closePick()"><div class="card" style="width:100%;max-width:560px;margin:0" onclick="event.stopPropagation()"><div class="mut" style="margin-bottom:8px" data-t="photoAdd">Fotoğraf ekle</div><div class="row"><button class="p" style="flex:1" onclick="useCam()" data-t="cam">📷 Kamera</button><button style="flex:1" onclick="useGal()" data-t="gal">🖼 Galeri</button></div><div class="mut" style="margin-top:12px" data-t="colHint">Oyuncu rengi (soluk renk başkasında: dokunursan yer değiştirirsiniz)</div><div id="cols" class="row" style="margin-top:6px"></div><button style="width:100%;margin-top:12px" onclick="closePick()" data-t="cancel">İptal</button></div></div>
 <script>
+var L={
+tr:{title:"10 Aşama Puan Defteri",bn1:"Aşama",bn2:"Puan Defteri",tabGame:"Oyun",tabHist:"Geçmiş",tabStat:"İstatistik",tabSet:"Ayarlar",
+photoAdd:"Fotoğraf ekle",cam:"📷 Kamera",gal:"🖼 Galeri",colHint:"Oyuncu rengi (soluk renk başkasında: dokunursan yer değiştirirsiniz)",cancel:"İptal",colUsed:"(kullanımda)",
+col0:"Kırmızı",col1:"Mavi",col2:"Yeşil",col3:"Sarı",col4:"Turuncu",col5:"Mor",ac0:"Zeytin",ac1:"Mavi",ac2:"Kırmızı",ac3:"Yeşil",ac4:"Turuncu",ac5:"Mor",ac6:"Pembe",ac7:"Turkuaz",ac8:"Gri",
+addPlayersHint:"Oyuncuları ekle (2–6 kişi), sonra oyunu başlat.",namePh:"Oyuncu adı",add:"Ekle",photoColor:"Fotoğraf ve renk seç",del:"Sil",whichPhases:"Hangi fazlarla oynayacaksınız?",change:"Değiştir",nPhases:"{0} faz",start:"Oyunu başlat",
+standings:"Sıralama · {0} el oynandı",tapHint:"Fotoğraf veya renk değiştirmek için resme dokun.",allDone:"Tüm fazlar bitti",phaseN:"Faz {0}",phaseLine:"Faz {0}: {1}",gameOver:"Oyun bitti!",
+winnerLine:"Kazanan: {0}. Birden fazla kişi son fazı aynı elde bitirdiyse en düşük puan kazanır. Oyun geçmişe kaydedildi.",roundResult:"El {0} sonucu",points:"Puan",chipSkip:"Atla · +15",chipWild:"Joker · +25",phaseDone:"Fazı tamamladı",saveRound:"Eli kaydet",
+roundCol:"El",totalRow:"Toplam",legend:"✓ = o elde faz tamamlandı",undoRound:"Son eli geri al",sure:"Emin misin? Tekrar dokun",newSame:"Aynı oyuncularla yeni oyun",reset:"Sıfırla",rulesH:"Kurallar ve fazlar",
+rulesBody:"<b>Takım:</b> aynı sayıdan kartlar (7-7-7). <b>Sıra:</b> ardışık sayılar (3-4-5-6). Joker istediğin kartın yerine geçer. Örneklerdeki renkler rastgeledir.<br><br><b>Puanlar</b> (elde kalan kartlar): 1–9 = 5, 10–12 = 10, Atla = 15, Joker = 25. Eli bitiren 0 puan alır.<br><br>Fazı tamamlayan bir sonraki faza geçer. Son fazı ilk bitiren kazanır. Birden fazla kişi aynı elde bitirirse puanı en düşük olan kazanır.<br><br><b>Fazlar: {0}</b>",
+setStd:"Standart",setHard:"Zor (yetişkin)",setMine:"Benim listem",
+histH:"Geçmiş oyunlar",histEmpty:"Henüz biten oyun yok. Bir oyun bittiğinde burada otomatik kaydedilir.",rounds:"{0} el",scoreLine:"<b>{0}</b> puan · {1}/{2} faz",
+statH:"Oyuncu istatistikleri",statEmpty:"Henüz veri yok. Oyunlar bittikçe burası dolar.",thPlayer:"Oyuncu",thGames:"Oyun",thWins:"Galibiyet",thAvg:"Ort. puan",thBest:"En iyi",statNote:"Ortalama ve en iyi: oyun sonu toplam puan (düşük olan iyidir).",
+msgDl:"Yedek dosyası indirildi (İndirilenler klasörü).",msgDlFail:"İndirme çalışmadı, Kopyala'yı dene.",msgCopied:"Yedek kopyalandı. Bir yere yapıştırıp sakla.",msgCopyDenied:"Kopyalama izni verilmedi.",msgCopyFail:"Kopyalama çalışmadı.",msgNotBackup:"Bu bir 10 Aşama yedeği değil.",msgUnread:"Yedek okunamadı.",msgRestored:"Yedek geri yüklendi.",
+setPhasesH:"Fazlar",pickPhases:"Fazları seç veya değiştir",looksH:"Görünüm",light:"Açık",dark:"Koyu",auto:"Sistem",colorH:"Renk",otherColor:"Başka renk seç",resetLook:"İlk haline döndür",soundH:"Ses ve titreşim",vibration:"Titreşim",sound:"Ses",volume:"Ses seviyesi",langH:"Dil",
+backupH:"Yedek",backupHint:"Uygulamayı silersen kayıtlar da silinir. Yedek alırsan sonra geri yükleyebilirsin.",doBackup:"Yedek al",loadBackup:"Yedekten yükle",fileFail:"Dosya çalışmazsa",copyBackup:"Yedeği kopyala",pastePh:"Kopyaladığın yedeği buraya yapıştır",readPasted:"Yapıştırdığım yedeği oku",
+aboutLine:"10 Aşama Puan Defteri · Sürüm {0}<br>Ücretsiz ve reklamsız. Kayıtlar yalnızca bu telefonda durur.",impReady:"<b>Yedek hazır:</b> {0} oyun geçmişi, {1} oyuncu. Geri yüklersen şu anki kayıtlar silinir.",restore:"Geri yükle",
+back:"← Geri",whichQ:"Hangi fazlarla oynayalım?",setsHint:"Seçtiğin liste bir sonraki oyunda kullanılır. Oyun sürerken fazlar değişmez.",optStd:"Standart",optStdD:"Klasik 10 faz",optHard:"Zor",optHardD:"Yetişkinler için daha zor fazlar",optMine:"Benim listem",optMineD:"Fazları kendin yaz",
+listHead:"{0} · {1} faz",sure2:"Emin misin?",addPhase:"+ Faz ekle",rewrite:"Listeyi baştan yaz:",withStd:"Standart fazlarla",withHard:"Zor fazlarla",
+groupN:"{0}. grup",cards:"Kartlar",delGroup:"Bu grubu sil",howMany:"Kaç kart?",howShould:"Kartlar nasıl olsun?",sameNum:"Aynı sayı",runNum:"Ardışık sayılar",anyNum:"Fark etmez",anyNumD:"Sayı şartı yok",
+cAny:"Fark etmez",cSame:"Hepsi aynı renk",cDiff:"Hepsi farklı renk",whichNums:"Hangi sayılar olabilir?",rAll:"Hepsi",rBig:"Büyükler (11–12)",rSmall:"Küçükler (1–3)",rEven:"Sadece çift",rOdd:"Sadece tek",rCustom:"Kendim seçeyim",minNum:"En küçük sayı",maxNum:"En büyük sayı",
+backPhases:"← Fazlar",phaseTitle:"{0}. faz",willBe:"Böyle olacak:",moreGroup:"+ Bir grup daha ekle",done:"Bitti",
+wNoNum:"Grup {0}: seçtiğin aralıkta bu türde sayı yok.",wRunNarrow:"Grup {0}: sıra için aralık çok dar ({1} sayı, {2} kart gerekli).",wSameColorSet:"Grup {0}: aynı renkten aynı sayı en fazla 2 kart var.",wDiff4:"Grup {0}: en fazla 4 farklı renk var.",wFewCards:"Grup {0}: bu aralıkta aynı renkten yeterli kart yok.",wTotal:"Toplam {0} kart gerekli, ama elde 10 kart olur.",noExample:"⚠ Bu şartla örnek yok",
+mSame:"aynı renk",mDiff:"hepsi farklı renk",mRange:"{0}–{1} arası",mHigher:"{0} ve üstü",mLower:"{0} ve altı",mEven:"çift sayılar",mOdd:"tek sayılar"},
+de:{title:"10 Phasen Punkteblock",bn1:"Phasen",bn2:"Punkteblock",tabGame:"Spiel",tabHist:"Verlauf",tabStat:"Statistik",tabSet:"Optionen",
+photoAdd:"Foto hinzufügen",cam:"📷 Kamera",gal:"🖼 Galerie",colHint:"Spielerfarbe (blasse Farbe gehört schon jemandem: Tippen tauscht die Farben)",cancel:"Abbrechen",colUsed:"(vergeben)",
+col0:"Rot",col1:"Blau",col2:"Grün",col3:"Gelb",col4:"Orange",col5:"Lila",ac0:"Olive",ac1:"Blau",ac2:"Rot",ac3:"Grün",ac4:"Orange",ac5:"Lila",ac6:"Rosa",ac7:"Türkis",ac8:"Grau",
+addPlayersHint:"Spieler hinzufügen (2–6), dann das Spiel starten.",namePh:"Spielername",add:"Hinzufügen",photoColor:"Foto und Farbe wählen",del:"Löschen",whichPhases:"Mit welchen Phasen spielt ihr?",change:"Ändern",nPhases:"{0} Phasen",start:"Spiel starten",
+standings:"Rangliste · {0} Runden gespielt",tapHint:"Tippe auf das Bild, um Foto oder Farbe zu ändern.",allDone:"Alle Phasen geschafft",phaseN:"Phase {0}",phaseLine:"Phase {0}: {1}",gameOver:"Spiel beendet!",
+winnerLine:"Gewinner: {0}. Schaffen mehrere die letzte Phase in derselben Runde, gewinnt, wer die wenigsten Punkte hat. Das Spiel wurde im Verlauf gespeichert.",roundResult:"Ergebnis Runde {0}",points:"Punkte",chipSkip:"Aussetzen · +15",chipWild:"Joker · +25",phaseDone:"Phase geschafft",saveRound:"Runde speichern",
+roundCol:"Runde",totalRow:"Summe",legend:"✓ = Phase in dieser Runde geschafft",undoRound:"Letzte Runde rückgängig",sure:"Sicher? Nochmal tippen",newSame:"Neues Spiel mit denselben Spielern",reset:"Zurücksetzen",rulesH:"Regeln und Phasen",
+rulesBody:"<b>Satz:</b> Karten mit derselben Zahl (7-7-7). <b>Folge:</b> aufeinanderfolgende Zahlen (3-4-5-6). Ein Joker ersetzt jede beliebige Karte. Die Farben in den Beispielen sind zufällig.<br><br><b>Punkte</b> (Karten auf der Hand): 1–9 = 5, 10–12 = 10, Aussetzen = 15, Joker = 25. Wer die Runde beendet, bekommt 0 Punkte.<br><br>Wer seine Phase schafft, kommt in die nächste. Wer als Erster die letzte Phase schafft, gewinnt. Schaffen mehrere sie in derselben Runde, gewinnt, wer die wenigsten Punkte hat.<br><br><b>Phasen: {0}</b>",
+setStd:"Standard",setHard:"Schwer (Erwachsene)",setMine:"Meine Liste",
+histH:"Gespielte Spiele",histEmpty:"Noch kein Spiel beendet. Beendete Spiele werden hier automatisch gespeichert.",rounds:"{0} Runden",scoreLine:"<b>{0}</b> Punkte · {1}/{2} Phasen",
+statH:"Spielerstatistik",statEmpty:"Noch keine Daten. Das füllt sich mit beendeten Spielen.",thPlayer:"Spieler",thGames:"Spiele",thWins:"Siege",thAvg:"Ø Punkte",thBest:"Beste",statNote:"Durchschnitt und Beste: Gesamtpunkte am Spielende (weniger ist besser).",
+msgDl:"Sicherungsdatei heruntergeladen (Ordner „Downloads“).",msgDlFail:"Download hat nicht geklappt, probiere „Sicherung kopieren“.",msgCopied:"Sicherung kopiert. Füge sie irgendwo ein und bewahre sie auf.",msgCopyDenied:"Kopieren wurde nicht erlaubt.",msgCopyFail:"Kopieren hat nicht geklappt.",msgNotBackup:"Das ist keine Sicherung dieser App.",msgUnread:"Die Sicherung konnte nicht gelesen werden.",msgRestored:"Sicherung wiederhergestellt.",
+setPhasesH:"Phasen",pickPhases:"Phasen wählen oder ändern",looksH:"Aussehen",light:"Hell",dark:"Dunkel",auto:"System",colorH:"Farbe",otherColor:"Andere Farbe wählen",resetLook:"Auf Standard zurücksetzen",soundH:"Ton und Vibration",vibration:"Vibration",sound:"Ton",volume:"Lautstärke",langH:"Sprache",
+backupH:"Sicherung",backupHint:"Wenn du die App löschst, sind auch die Daten weg. Mit einer Sicherung kannst du sie wiederherstellen.",doBackup:"Sicherung erstellen",loadBackup:"Sicherung laden",fileFail:"Wenn die Datei nicht klappt",copyBackup:"Sicherung kopieren",pastePh:"Kopierte Sicherung hier einfügen",readPasted:"Eingefügte Sicherung lesen",
+aboutLine:"10 Phasen Punkteblock · Version {0}<br>Kostenlos und werbefrei. Die Daten bleiben nur auf diesem Handy.",impReady:"<b>Sicherung bereit:</b> {0} Spiele im Verlauf, {1} Spieler. Beim Wiederherstellen werden die aktuellen Daten ersetzt.",restore:"Wiederherstellen",
+back:"← Zurück",whichQ:"Mit welchen Phasen spielen wir?",setsHint:"Die gewählte Liste gilt für das nächste Spiel. Während eines Spiels ändern sich die Phasen nicht.",optStd:"Standard",optStdD:"Klassische 10 Phasen",optHard:"Schwer",optHardD:"Schwerere Phasen für Erwachsene",optMine:"Meine Liste",optMineD:"Schreib die Phasen selbst",
+listHead:"{0} · {1} Phasen",sure2:"Sicher?",addPhase:"+ Phase hinzufügen",rewrite:"Liste neu beginnen:",withStd:"Mit Standard-Phasen",withHard:"Mit schweren Phasen",
+groupN:"Gruppe {0}",cards:"Karten",delGroup:"Gruppe löschen",howMany:"Wie viele Karten?",howShould:"Wie sollen die Karten sein?",sameNum:"Gleiche Zahl",runNum:"Aufeinanderfolgende Zahlen",anyNum:"Egal",anyNumD:"Keine Zahlenvorgabe",
+cAny:"Egal",cSame:"Alle gleiche Farbe",cDiff:"Alle verschiedene Farben",whichNums:"Welche Zahlen sind erlaubt?",rAll:"Alle",rBig:"Hohe (11–12)",rSmall:"Niedrige (1–3)",rEven:"Nur gerade",rOdd:"Nur ungerade",rCustom:"Selbst wählen",minNum:"Kleinste Zahl",maxNum:"Größte Zahl",
+backPhases:"← Phasen",phaseTitle:"Phase {0}",willBe:"So wird es:",moreGroup:"+ Noch eine Gruppe",done:"Fertig",
+wNoNum:"Gruppe {0}: Im gewählten Bereich gibt es keine passende Zahl.",wRunNarrow:"Gruppe {0}: Der Bereich ist für eine Folge zu eng ({1} Zahlen, {2} Karten nötig).",wSameColorSet:"Gruppe {0}: Von einer Zahl gibt es pro Farbe nur 2 Karten.",wDiff4:"Gruppe {0}: Es gibt nur 4 Farben.",wFewCards:"Gruppe {0}: Im Bereich gibt es nicht genug Karten einer Farbe.",wTotal:"Insgesamt {0} Karten nötig, aber du hast nur 10 auf der Hand.",noExample:"⚠ Kein Beispiel mit dieser Regel",
+mSame:"gleiche Farbe",mDiff:"alle verschiedene Farben",mRange:"Zahlen {0}–{1}",mHigher:"{0} und höher",mLower:"{0} und niedriger",mEven:"gerade Zahlen",mOdd:"ungerade Zahlen"},
+en:{title:"10 Phases Score Pad",bn1:"Phases",bn2:"Score Pad",tabGame:"Game",tabHist:"History",tabStat:"Stats",tabSet:"Settings",
+photoAdd:"Add photo",cam:"📷 Camera",gal:"🖼 Gallery",colHint:"Player color (faded color is taken: tap to swap colors)",cancel:"Cancel",colUsed:"(in use)",
+col0:"Red",col1:"Blue",col2:"Green",col3:"Yellow",col4:"Orange",col5:"Purple",ac0:"Olive",ac1:"Blue",ac2:"Red",ac3:"Green",ac4:"Orange",ac5:"Purple",ac6:"Pink",ac7:"Teal",ac8:"Gray",
+addPlayersHint:"Add players (2–6), then start the game.",namePh:"Player name",add:"Add",photoColor:"Choose photo and color",del:"Delete",whichPhases:"Which phases will you play?",change:"Change",nPhases:"{0} phases",start:"Start game",
+standings:"Standings · {0} rounds played",tapHint:"Tap the picture to change photo or color.",allDone:"All phases done",phaseN:"Phase {0}",phaseLine:"Phase {0}: {1}",gameOver:"Game over!",
+winnerLine:"Winner: {0}. If several players finish the last phase in the same round, the lowest score wins. The game was saved to History.",roundResult:"Round {0} result",points:"Points",chipSkip:"Skip · +15",chipWild:"Wild · +25",phaseDone:"Completed the phase",saveRound:"Save round",
+roundCol:"Round",totalRow:"Total",legend:"✓ = phase completed that round",undoRound:"Undo last round",sure:"Sure? Tap again",newSame:"New game with same players",reset:"Reset",rulesH:"Rules and phases",
+rulesBody:"<b>Set:</b> cards with the same number (7-7-7). <b>Run:</b> consecutive numbers (3-4-5-6). A Wild card can replace any card. Colors in the examples are random.<br><br><b>Scoring</b> (cards left in hand): 1–9 = 5, 10–12 = 10, Skip = 15, Wild = 25. Whoever goes out scores 0.<br><br>Completing your phase moves you to the next one. The first to complete the last phase wins. If several players finish in the same round, the lowest score wins.<br><br><b>Phases: {0}</b>",
+setStd:"Standard",setHard:"Hard (adults)",setMine:"My list",
+histH:"Past games",histEmpty:"No finished games yet. Finished games are saved here automatically.",rounds:"{0} rounds",scoreLine:"<b>{0}</b> pts · {1}/{2} phases",
+statH:"Player stats",statEmpty:"No data yet. This fills up as games finish.",thPlayer:"Player",thGames:"Games",thWins:"Wins",thAvg:"Avg. pts",thBest:"Best",statNote:"Average and best: total score at game end (lower is better).",
+msgDl:"Backup file downloaded (Downloads folder).",msgDlFail:"Download failed, try Copy backup.",msgCopied:"Backup copied. Paste it somewhere safe.",msgCopyDenied:"Copy permission was denied.",msgCopyFail:"Copy did not work.",msgNotBackup:"This is not a backup of this app.",msgUnread:"Could not read the backup.",msgRestored:"Backup restored.",
+setPhasesH:"Phases",pickPhases:"Choose or change phases",looksH:"Appearance",light:"Light",dark:"Dark",auto:"System",colorH:"Color",otherColor:"Pick another color",resetLook:"Restore default",soundH:"Sound and vibration",vibration:"Vibration",sound:"Sound",volume:"Volume",langH:"Language",
+backupH:"Backup",backupHint:"If you delete the app, your records are deleted too. With a backup you can restore them.",doBackup:"Back up",loadBackup:"Restore",fileFail:"If the file does not work",copyBackup:"Copy backup",pastePh:"Paste the copied backup here",readPasted:"Read pasted backup",
+aboutLine:"10 Phases Score Pad · Version {0}<br>Free and ad-free. Your data stays on this phone only.",impReady:"<b>Backup ready:</b> {0} games in history, {1} players. Restoring replaces your current data.",restore:"Restore",
+back:"← Back",whichQ:"Which phases shall we play?",setsHint:"The chosen list is used in the next game. Phases do not change during a game.",optStd:"Standard",optStdD:"Classic 10 phases",optHard:"Hard",optHardD:"Harder phases for adults",optMine:"My list",optMineD:"Write your own phases",
+listHead:"{0} · {1} phases",sure2:"Sure?",addPhase:"+ Add phase",rewrite:"Start the list over:",withStd:"With standard phases",withHard:"With hard phases",
+groupN:"Group {0}",cards:"Cards",delGroup:"Delete this group",howMany:"How many cards?",howShould:"What should the cards be?",sameNum:"Same number",runNum:"Consecutive numbers",anyNum:"Doesn't matter",anyNumD:"No number rule",
+cAny:"Doesn't matter",cSame:"All the same color",cDiff:"All different colors",whichNums:"Which numbers are allowed?",rAll:"All",rBig:"High (11–12)",rSmall:"Low (1–3)",rEven:"Even only",rOdd:"Odd only",rCustom:"Choose myself",minNum:"Lowest number",maxNum:"Highest number",
+backPhases:"← Phases",phaseTitle:"Phase {0}",willBe:"It will look like this:",moreGroup:"+ Add another group",done:"Done",
+wNoNum:"Group {0}: no matching number in the chosen range.",wRunNarrow:"Group {0}: the range is too narrow for a run ({1} numbers, {2} cards needed).",wSameColorSet:"Group {0}: there are only 2 cards of one number per color.",wDiff4:"Group {0}: there are only 4 colors.",wFewCards:"Group {0}: not enough cards of one color in this range.",wTotal:"{0} cards needed in total, but you hold only 10.",noExample:"⚠ No example for this rule",
+mSame:"same color",mDiff:"all different colors",mRange:"numbers {0}–{1}",mHigher:"{0} or higher",mLower:"{0} or lower",mEven:"even numbers",mOdd:"odd numbers"}
+};
+function tx(k,a){var s=(L[LANG]&&L[LANG][k]!=null)?L[LANG][k]:(L.tr[k]!=null?L.tr[k]:k);if(a)for(var i=0;i<a.length;i++)s=s.split("{"+i+"}").join(a[i]);return s}
+function detLang(){var l=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();return l.indexOf("tr")===0?"tr":l.indexOf("de")===0?"de":"en"}
+function sl(n){return n==="Standart"?tx("setStd"):n==="Zor (yetişkin)"?tx("setHard"):n==="Benim listem"?tx("setMine"):n}
+function applyLang(){
+  document.documentElement.lang=LANG;document.title=tx("title");
+  var l1=document.getElementById("lt1");if(l1)l1.innerHTML='10 <span style="color:var(--acc)">'+tx("bn1")+'</span>';
+  var lg=document.getElementById("logo");if(lg)lg.setAttribute("aria-label",tx("title"));
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=tx(e.getAttribute("data-t"))});
+}
+function setLang(l){SET.lang=l;LANG=l;saveSet();applyLang();render()}
 var PHASES=["2 × 3'lü takım","3'lü takım + 4'lü sıra (aynı renk)","4'lü takım + 4'lü sıra (aynı renk)","7'li sıra","8'li sıra","9'lu sıra","2 × 4'lü takım","7 kart aynı renk","5'li takım + 2'li takım","5'li takım + 3'lü takım"];
 var CC={r:"#d64545",b:"#2f6fd6",g:"#3f9a4a",y:"#e8b923"};
 var KEY="phase10_v1";
@@ -57,7 +135,7 @@ var S={players:[],rounds:[],started:false};
 var draft=[];var pend="";
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.players){S=o}}}catch(e){}
 if(!S.photos)S.photos=[];if(!S.colors)S.colors=[];
-var PAL=[{n:"Kırmızı",c:"#d64545"},{n:"Mavi",c:"#2f6fd6"},{n:"Yeşil",c:"#3f9a4a"},{n:"Sarı",c:"#e8b923"},{n:"Turuncu",c:"#e57a22"},{n:"Mor",c:"#7a4fc2"}];
+var PAL=[{c:"#d64545"},{c:"#2f6fd6"},{c:"#3f9a4a"},{c:"#e8b923"},{c:"#e57a22"},{c:"#7a4fc2"}];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function av(i){var u=S.photos&&S.photos[i];return '<div class="av" style="border:5px solid '+col(i)+'">'+(u?'<img src="'+u+'" alt="">':esc((S.players[i]||"?").charAt(0).toUpperCase()))+'</div>'}
@@ -80,11 +158,11 @@ function ranking(){
 function renderGame(){
   var h="";
   if(!S.started){
-    h+='<div class="card"><div class="mut">Oyuncuları ekle (2–6 kişi), sonra oyunu başlat.</div>';
-    h+='<div class="row" style="margin-top:10px"><input type="text" id="nm" placeholder="Oyuncu adı" maxlength="20"><button class="p" onclick="addP()">Ekle</button></div></div>';
-    S.players.forEach(function(p,i){h+='<div class="card row sp"><div class="row" style="cursor:pointer;gap:12px" onclick="openPick('+i+')">'+av(i)+'<span>'+esc(p)+'<span class="mut" style="display:block">Fotoğraf ve renk seç</span></span></div><button class="sm" onclick="delP('+i+')">Sil</button></div>'});
-    h+='<div class="card"><div class="mut">Hangi fazlarla oynayacaksınız?</div><div class="row sp"><b>'+esc(activeSet().name)+'</b><button class="sm" onclick="openSets(\'game\')">Değiştir</button></div><div class="mut">'+activeSet().phases.length+' faz</div></div>';
-    if(S.players.length>=2)h+='<button class="p" style="width:100%" onclick="start()">Oyunu başlat</button>';
+    h+='<div class="card"><div class="mut">'+tx("addPlayersHint")+'</div>';
+    h+='<div class="row" style="margin-top:10px"><input type="text" id="nm" placeholder="'+tx("namePh")+'" maxlength="20"><button class="p" onclick="addP()">'+tx("add")+'</button></div></div>';
+    S.players.forEach(function(p,i){h+='<div class="card row sp"><div class="row" style="cursor:pointer;gap:12px" onclick="openPick('+i+')">'+av(i)+'<span>'+esc(p)+'<span class="mut" style="display:block">'+tx("photoColor")+'</span></span></div><button class="sm" onclick="delP('+i+')">'+tx("del")+'</button></div>'});
+    h+='<div class="card"><div class="mut">'+tx("whichPhases")+'</div><div class="row sp"><b>'+esc(sl(activeSet().name))+'</b><button class="sm" onclick="openSets(\'game\')">'+tx("change")+'</button></div><div class="mut">'+tx("nPhases",[activeSet().phases.length])+'</div></div>';
+    if(S.players.length>=2)h+='<button class="p" style="width:100%" onclick="start()">'+tx("start")+'</button>';
     h+=rules();
     document.getElementById("app").innerHTML=h;
     var n=document.getElementById("nm");
@@ -93,45 +171,45 @@ function renderGame(){
   }
   var over=gameOver();
   var rk=ranking();
-  h+='<h2>Sıralama · '+(S.rounds.length)+' el oynandı</h2><div class="mut" style="margin-bottom:8px">Fotoğraf veya renk değiştirmek için resme dokun.</div>';
+  h+='<h2>'+tx("standings",[S.rounds.length])+'</h2><div class="mut" style="margin-bottom:8px">'+tx("tapHint")+'</div>';
   rk.forEach(function(i,pos){
     var f=finished(i);
-    h+='<div class="card row'+(over&&pos===0?' win':'')+'" style="border-left:8px solid '+col(i)+'"><div class="rank">'+(pos+1)+'</div><div style="cursor:pointer" onclick="openPick('+i+')">'+av(i)+'</div><div><b>'+esc(S.players[i])+'</b><div class="mut">'+(f?'Tüm fazlar bitti':'Faz '+phase(i)+': '+esc(pname(phase(i))))+'</div></div><div class="score">'+total(i)+'</div></div>';
+    h+='<div class="card row'+(over&&pos===0?' win':'')+'" style="border-left:8px solid '+col(i)+'"><div class="rank">'+(pos+1)+'</div><div style="cursor:pointer" onclick="openPick('+i+')">'+av(i)+'</div><div><b>'+esc(S.players[i])+'</b><div class="mut">'+(f?tx("allDone"):tx("phaseLine",[phase(i),esc(pname(phase(i)))]))+'</div></div><div class="score">'+total(i)+'</div></div>';
   });
   if(over){
-    h+='<div class="card win"><b>Oyun bitti!</b> Kazanan: '+esc(S.players[rk[0]])+'. Birden fazla kişi son fazı aynı elde bitirdiyse en düşük puan kazanır. Oyun geçmişe kaydedildi.</div>';
+    h+='<div class="card win"><b>'+tx("gameOver")+'</b> '+tx("winnerLine",[esc(S.players[rk[0]])])+'</div>';
   }else{
-    h+='<h2>El '+(S.rounds.length+1)+' sonucu</h2>';
+    h+='<h2>'+tx("roundResult",[S.rounds.length+1])+'</h2>';
     S.players.forEach(function(p,i){
       var d=draft[i];
-      h+='<div class="card" style="border-top:6px solid '+col(i)+'"><div class="row sp"><div class="row" style="gap:10px;cursor:pointer" onclick="openPick('+i+')">'+av(i)+'<b>'+esc(p)+'</b></div><span class="ph">Faz '+phase(i)+'</span></div>';
+      h+='<div class="card" style="border-top:6px solid '+col(i)+'"><div class="row sp"><div class="row" style="gap:10px;cursor:pointer" onclick="openPick('+i+')">'+av(i)+'<b>'+esc(p)+'</b></div><span class="ph">'+tx("phaseN",[phase(i)])+'</span></div>';
       h+='<div class="mut">'+esc(pname(phase(i)))+'</div>'+exHtml(PH()[phase(i)-1]);
-      h+='<div class="row" style="margin-top:8px"><input type="number" inputmode="numeric" min="0" value="'+d.s+'" oninput="setS('+i+',this.value)" aria-label="Puan"><button class="sm" onclick="clr('+i+')">0</button></div>';
-      h+='<div class="chips"><button class="sm" onclick="add('+i+',5)">1–9 · +5</button><button class="sm" onclick="add('+i+',10)">10–12 · +10</button><button class="sm" onclick="add('+i+',15)">Atla · +15</button><button class="sm" onclick="add('+i+',25)">Joker · +25</button></div>';
-      h+='<label class="chk"><input type="checkbox" '+(d.d?'checked':'')+' onchange="setD('+i+',this.checked)"> Fazı tamamladı</label></div>';
+      h+='<div class="row" style="margin-top:8px"><input type="number" inputmode="numeric" min="0" value="'+d.s+'" oninput="setS('+i+',this.value)" aria-label="'+tx("points")+'"><button class="sm" onclick="clr('+i+')">0</button></div>';
+      h+='<div class="chips"><button class="sm" onclick="add('+i+',5)">1–9 · +5</button><button class="sm" onclick="add('+i+',10)">10–12 · +10</button><button class="sm" onclick="add('+i+',15)">'+tx("chipSkip")+'</button><button class="sm" onclick="add('+i+',25)">'+tx("chipWild")+'</button></div>';
+      h+='<label class="chk"><input type="checkbox" '+(d.d?'checked':'')+' onchange="setD('+i+',this.checked)"> '+tx("phaseDone")+'</label></div>';
     });
-    h+='<button class="p" style="width:100%" onclick="endRound()">Eli kaydet</button>';
+    h+='<button class="p" style="width:100%" onclick="endRound()">'+tx("saveRound")+'</button>';
   }
   if(S.rounds.length){
-    h+='<h2>Geçmiş</h2><div class="card" style="overflow-x:auto"><table><tr><th>El</th>'+S.players.map(function(p){return'<th>'+esc(p)+'</th>'}).join('')+'</tr>';
+    h+='<h2>'+tx("tabHist")+'</h2><div class="card" style="overflow-x:auto"><table><tr><th>'+tx("roundCol")+'</th>'+S.players.map(function(p){return'<th>'+esc(p)+'</th>'}).join('')+'</tr>';
     S.rounds.forEach(function(r,k){
       h+='<tr><td>'+(k+1)+'</td>'+S.players.map(function(_,i){var c=r[i]||{s:0,d:false};return'<td class="'+(c.d?'done':'')+'">'+c.s+(c.d?' ✓':'')+'</td>'}).join('')+'</tr>';
     });
-    h+='<tr><td><b>Toplam</b></td>'+S.players.map(function(_,i){return'<td><b>'+total(i)+'</b></td>'}).join('')+'</tr></table><div class="mut" style="margin-top:6px">✓ = o elde faz tamamlandı</div></div>';
-    h+='<div class="row"><button onclick="undo()" style="flex:1">Son eli geri al</button></div>';
+    h+='<tr><td><b>'+tx("totalRow")+'</b></td>'+S.players.map(function(_,i){return'<td><b>'+total(i)+'</b></td>'}).join('')+'</tr></table><div class="mut" style="margin-top:6px">'+tx("legend")+'</div></div>';
+    h+='<div class="row"><button onclick="undo()" style="flex:1">'+tx("undoRound")+'</button></div>';
   }
-  h+='<div class="row" style="margin-top:10px"><button onclick="newGame(true)" style="flex:1">'+(pend==="k"?"Emin misin? Tekrar dokun":"Aynı oyuncularla yeni oyun")+'</button><button onclick="newGame(false)" style="flex:1;color:var(--bad)">'+(pend==="r"?"Emin misin? Tekrar dokun":"Sıfırla")+'</button></div>';
+  h+='<div class="row" style="margin-top:10px"><button onclick="newGame(true)" style="flex:1">'+(pend==="k"?tx("sure"):tx("newSame"))+'</button><button onclick="newGame(false)" style="flex:1;color:var(--bad)">'+(pend==="r"?tx("sure"):tx("reset"))+'</button></div>';
   h+=rules();
   document.getElementById("app").innerHTML=h;
 }
 function rules(){
-  var pl=PH(),sn=S.started?(S.setName||"Standart"):activeSet().name;
-  return '<details class="card rl"><summary><b>Kurallar ve fazlar</b></summary><div class="mut" style="margin-top:10px"><b>Takım:</b> aynı sayıdan kartlar (7-7-7). <b>Sıra:</b> ardışık sayılar (3-4-5-6). Joker istediğin kartın yerine geçer. Örneklerdeki renkler rastgeledir.<br><br><b>Puanlar</b> (elde kalan kartlar): 1–9 = 5, 10–12 = 10, Atla = 15, Joker = 25. Eli bitiren 0 puan alır.<br><br>Fazı tamamlayan bir sonraki faza geçer. Son fazı ilk bitiren kazanır. Birden fazla kişi aynı elde bitirirse puanı en düşük olan kazanır.<br><br><b>Fazlar: '+esc(sn)+'</b>'+pl.map(function(p,i){return'<div style="margin-top:12px"><b>'+(i+1)+'. '+esc(ptext(p))+'</b>'+exHtml(p)+'</div>'}).join('')+'</div></details>';
+  var pl=PH(),sn=sl(S.started?(S.setName||"Standart"):activeSet().name);
+  return '<details class="card rl"><summary><b>'+tx("rulesH")+'</b></summary><div class="mut" style="margin-top:10px">'+tx("rulesBody",[esc(sn)])+''+pl.map(function(p,i){return'<div style="margin-top:12px"><b>'+(i+1)+'. '+esc(ptext(p))+'</b>'+exHtml(p)+'</div>'}).join('')+'</div></details>';
 }
 function addP(){var n=document.getElementById("nm");var v=n.value.trim();if(!v||S.players.length>=6)return;S.players.push(v);var u=[];for(var j=0;j<S.players.length-1;j++){var k=S.colors[j];u.push(k!=null?k:j%6)}var f=0;while(f<6&&u.indexOf(f)>-1)f++;S.colors[S.players.length-1]=f%6;save();render();var m=document.getElementById("nm");if(m)m.focus()}
 function delP(i){S.players.splice(i,1);S.photos.splice(i,1);S.colors.splice(i,1);save();render()}
 var pi=0;
-function openPick(i){pi=i;var h="";PAL.forEach(function(p,k){var on=(S.colors[i]!=null?S.colors[i]:i%6)===k;var tk=!on&&usedBy(i,k);h+='<button aria-label="'+p.n+(tk?' (kullanımda)':'')+'"'+' onclick="setCol('+k+')" style="flex:1;height:44px;opacity:'+(tk?'.5':'1')+';background:'+p.c+';border:'+(on?'4px solid var(--ink)':'1px solid var(--line)')+'"></button>'});document.getElementById("cols").innerHTML=h;document.getElementById("sheet").style.display="flex"}
+function openPick(i){pi=i;var h="";PAL.forEach(function(p,k){var on=(S.colors[i]!=null?S.colors[i]:i%6)===k;var tk=!on&&usedBy(i,k);h+='<button aria-label="'+tx("col"+k)+(tk?' '+tx("colUsed"):'')+'"'+' onclick="setCol('+k+')" style="flex:1;height:44px;opacity:'+(tk?'.5':'1')+';background:'+p.c+';border:'+(on?'4px solid var(--ink)':'1px solid var(--line)')+'"></button>'});document.getElementById("cols").innerHTML=h;document.getElementById("sheet").style.display="flex"}
 function usedBy(i,k){for(var j=0;j<S.players.length;j++){if(j!==i&&(S.colors[j]!=null?S.colors[j]:j%6)===k)return true}return false}
 function setCol(k){var cur=S.colors[pi]!=null?S.colors[pi]:pi%6;for(var j=0;j<S.players.length;j++){if(j!==pi&&(S.colors[j]!=null?S.colors[j]:j%6)===k){S.colors[j]=cur}}S.colors[pi]=k;save();closePick();render()}
 function closePick(){document.getElementById("sheet").style.display="none"}
@@ -156,17 +234,18 @@ function newGame(keep){
   S.saved=false;S.rounds=[];snap();if(!keep){S.players=[];S.photos=[];S.colors=[];S.started=false}
   resetDraft();save();render();
 }
-var VER="1.5.0";
+var VER="1.6.0";
 var V="game",MSG="",IMP=null,pendH=0;
 var SET=normSet(null);try{var rs=localStorage.getItem("phase10_set");if(rs)SET=normSet(JSON.parse(rs))}catch(e){}
+var LANG=SET.lang;
 var H=[];try{var rh=localStorage.getItem("phase10_hist");if(rh)H=JSON.parse(rh)||[]}catch(e){}
 function saveH(){try{localStorage.setItem("phase10_hist",JSON.stringify(H))}catch(e){}}
 function saveSet(){try{localStorage.setItem("phase10_set",JSON.stringify(SET))}catch(e){}}
 function vib(p){try{if(SET.vib&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 function go(v){V=v;MSG="";pendH=0;ED.pend="";render();window.scrollTo(0,0)}
 function render(){
-  var cur=(V==="sets"||V==="phedit")?"set":V;var T=[["game","Oyun"],["hist","Geçmiş"],["stat","İstatistik"],["set","Ayarlar"]];
-  document.getElementById("tabs").innerHTML=T.map(function(t){return'<button class="'+(cur===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+  var cur=(V==="sets"||V==="phedit")?"set":V;var T=[["game",tx("tabGame")],["hist",tx("tabHist")],["stat",tx("tabStat")],["set",tx("tabSet")]];
+  document.getElementById("tabs").innerHTML=T.map(function(q){return'<button class="'+(cur===q[0]?'on':'')+'" onclick="go(\''+q[0]+'\')">'+q[1]+'</button>'}).join('');
   if(V==="game")renderGame();else if(V==="hist")renderHist();else if(V==="stat")renderStat();else if(V==="sets")renderSets();else if(V==="phedit")renderPhEdit();else renderSet();
 }
 function addHist(){
@@ -175,14 +254,14 @@ function addHist(){
   if(H.length>200)H.length=200;
   saveH();
 }
-function fmt(id){var d=new Date(id);return d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})+" · "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
+function fmt(id){var d=new Date(id),lc={tr:"tr-TR",de:"de-DE",en:"en-GB"}[LANG];return d.toLocaleDateString(lc,{day:"numeric",month:"long",year:"numeric"})+" · "+d.toLocaleTimeString(lc,{hour:"2-digit",minute:"2-digit"})}
 function renderHist(){
-  var h='<h2>Geçmiş oyunlar</h2>';
-  if(!H.length)h+='<div class="card mut">Henüz biten oyun yok. Bir oyun bittiğinde burada otomatik kaydedilir.</div>';
+  var h='<h2>'+tx("histH")+'</h2>';
+  if(!H.length)h+='<div class="card mut">'+tx("histEmpty")+'</div>';
   H.forEach(function(g){
-    h+='<div class="card"><div class="row sp"><b>🏆 '+esc(g.p[0].n)+'</b><span class="mut">'+g.r+' el</span></div><div class="mut">'+fmt(g.id)+(g.sn?' · '+esc(g.sn):'')+'</div>';
-    g.p.forEach(function(p,j){h+='<div class="row sp" style="margin-top:6px"><span><span class="dot" style="background:'+p.c+'"></span>'+(j+1)+'. '+esc(p.n)+'</span><span><b>'+p.s+'</b> puan · '+p.f+'/'+(g.np||10)+' faz</span></div>'});
-    h+='<button class="sm" style="margin-top:10px;'+(pendH===g.id?'color:var(--bad)':'')+'" onclick="delH('+g.id+')">'+(pendH===g.id?'Emin misin? Tekrar dokun':'Sil')+'</button></div>';
+    h+='<div class="card"><div class="row sp"><b>🏆 '+esc(g.p[0].n)+'</b><span class="mut">'+tx("rounds",[g.r])+'</span></div><div class="mut">'+fmt(g.id)+(g.sn?' · '+esc(sl(g.sn)):'')+'</div>';
+    g.p.forEach(function(p,j){h+='<div class="row sp" style="margin-top:6px"><span><span class="dot" style="background:'+p.c+'"></span>'+(j+1)+'. '+esc(p.n)+'</span><span>'+tx("scoreLine",[p.s,p.f,g.np||10])+'</span></div>'});
+    h+='<button class="sm" style="margin-top:10px;'+(pendH===g.id?'color:var(--bad)':'')+'" onclick="delH('+g.id+')">'+(pendH===g.id?tx("sure"):tx("del"))+'</button></div>';
   });
   document.getElementById("app").innerHTML=h;
 }
@@ -192,26 +271,26 @@ function renderStat(){
   H.forEach(function(g){g.p.forEach(function(p,j){var k=p.n.trim().toLowerCase();var m=M[k]||(M[k]={n:p.n,c:p.c,g:0,w:0,t:0,b:null});m.n=p.n;m.c=p.c;m.g++;if(j===0)m.w++;m.t+=p.s;if(m.b===null||p.s<m.b)m.b=p.s})});
   var L=Object.keys(M).map(function(k){return M[k]});
   L.sort(function(a,b){return b.w-a.w||b.g-a.g||(a.t/a.g)-(b.t/b.g)});
-  var h='<h2>Oyuncu istatistikleri</h2>';
-  if(!L.length)h+='<div class="card mut">Henüz veri yok. Oyunlar bittikçe burası dolar.</div>';
+  var h='<h2>'+tx("statH")+'</h2>';
+  if(!L.length)h+='<div class="card mut">'+tx("statEmpty")+'</div>';
   else{
-    h+='<div class="card" style="overflow-x:auto"><table><tr><th>Oyuncu</th><th>Oyun</th><th>Galibiyet</th><th>Ort. puan</th><th>En iyi</th></tr>';
+    h+='<div class="card" style="overflow-x:auto"><table><tr><th>'+tx("thPlayer")+'</th><th>'+tx("thGames")+'</th><th>'+tx("thWins")+'</th><th>'+tx("thAvg")+'</th><th>'+tx("thBest")+'</th></tr>';
     L.forEach(function(m){h+='<tr><td><span class="dot" style="background:'+m.c+'"></span>'+esc(m.n)+'</td><td>'+m.g+'</td><td>'+m.w+'</td><td>'+Math.round(m.t/m.g)+'</td><td>'+m.b+'</td></tr>'});
-    h+='</table><div class="mut" style="margin-top:6px">Ortalama ve en iyi: oyun sonu toplam puan (düşük olan iyidir).</div></div>';
+    h+='</table><div class="mut" style="margin-top:6px">'+tx("statNote")+'</div></div>';
   }
   document.getElementById("app").innerHTML=h;
 }
 function bk(){return JSON.stringify({app:"10asama",v:1,game:S,hist:H,set:SET,sets:SETS})}
 function expB(){
-  try{var b=new Blob([bk()],{type:"application/json"});var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download="10-asama-yedek.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);MSG="Yedek dosyası indirildi (İndirilenler klasörü)."}catch(e){MSG="İndirme çalışmadı, Kopyala'yı dene."}
+  try{var b=new Blob([bk()],{type:"application/json"});var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download="10-asama-yedek.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);MSG=tx("msgDl")}catch(e){MSG=tx("msgDlFail")}
   render();
 }
 function copyB(){
-  var t=bk();
-  try{navigator.clipboard.writeText(t).then(function(){MSG="Yedek kopyalandı. Bir yere yapıştırıp sakla.";render()},function(){MSG="Kopyalama izni verilmedi.";render()})}catch(e){MSG="Kopyalama çalışmadı.";render()}
+  var bt=bk();
+  try{navigator.clipboard.writeText(bt).then(function(){MSG=tx("msgCopied");render()},function(){MSG=tx("msgCopyDenied");render()})}catch(e){MSG=tx("msgCopyFail");render()}
 }
 function parseB(t){
-  try{var o=JSON.parse(t);if(o&&o.app==="10asama"&&o.game&&Array.isArray(o.game.players)&&Array.isArray(o.game.rounds)&&Array.isArray(o.hist)){IMP=o;MSG=""}else{IMP=null;MSG="Bu bir 10 Aşama yedeği değil."}}catch(e){IMP=null;MSG="Yedek okunamadı."}
+  try{var o=JSON.parse(t);if(o&&o.app==="10asama"&&o.game&&Array.isArray(o.game.players)&&Array.isArray(o.game.rounds)&&Array.isArray(o.hist)){IMP=o;MSG=""}else{IMP=null;MSG=tx("msgNotBackup")}}catch(e){IMP=null;MSG=tx("msgUnread")}
   render();
 }
 function impF(inp){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){parseB(rd.result)};rd.readAsText(f)}
@@ -227,10 +306,10 @@ function applyImp(){
   H=IMP.hist.slice(0,200).map(function(x){return{id:Number(x.id)||0,r:parseInt(x.r,10)||0,sn:String(x.sn||"").slice(0,30),np:Math.min(12,Math.max(1,parseInt(x.np,10)||10)),p:(Array.isArray(x.p)?x.p:[]).slice(0,6).map(function(p){return{n:String(p.n),c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:"#999999",s:parseInt(p.s,10)||0,f:Math.min(12,Math.max(0,parseInt(p.f,10)||0))}})}}).filter(function(x){return x.p.length});
   if(IMP.set){SET=normSet(IMP.set);applyTheme()}
   if(Array.isArray(IMP.sets)){SETS=IMP.sets.slice(0,30).map(cleanSet);saveSets()}
-  IMP=null;save();saveH();saveSet();resetDraft();MSG="Yedek geri yüklendi.";V="set";render();
+  IMP=null;save();saveH();saveSet();resetDraft();MSG=tx("msgRestored");V="set";render();
 }
 function setVib(c){SET.vib=c;saveSet();if(c)vib(30)}
-function normSet(o){var d={vib:true,snd:true,vol:60,theme:"light",accent:"",set:"std"};if(o){d.vib=o.vib!==false;d.snd=o.snd!==false;var v=parseInt(o.vol,10);d.vol=v>=0&&v<=100?v:60;d.theme=["light","dark","auto"].indexOf(o.theme)>-1?o.theme:"light";d.accent=/^#[0-9a-f]{6}$/i.test(o.accent||"")?o.accent.toLowerCase():"";d.set=/^(std|hard|c\d+)$/.test(o.set||"")?o.set:"std"}return d}
+function normSet(o){var d={vib:true,snd:true,vol:60,theme:"light",accent:"",set:"std",lang:detLang()};if(o){d.lang=["tr","de","en"].indexOf(o.lang)>-1?o.lang:detLang();d.vib=o.vib!==false;d.snd=o.snd!==false;var v=parseInt(o.vol,10);d.vol=v>=0&&v<=100?v:60;d.theme=["light","dark","auto"].indexOf(o.theme)>-1?o.theme:"light";d.accent=/^#[0-9a-f]{6}$/i.test(o.accent||"")?o.accent.toLowerCase():"";d.set=/^(std|hard|c\d+)$/.test(o.set||"")?o.set:"std"}return d}
 function h2r(h){h=h.replace("#","");return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
 function r2h(r){return"#"+r.map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
 function mixc(a,b,t){var A=h2r(a),B=h2r(b);return r2h(A.map(function(x,i){return Math.round(x+(B[i]-x)*t)}))}
@@ -272,19 +351,20 @@ function snd(k){
 function setSnd(c){SET.snd=c;saveSet();if(c)snd("ok")}
 function setVol(v){SET.vol=parseInt(v,10)||0;saveSet();snd("tick")}
 function renderSet(){
-  var P=[["#667a2b","Zeytin"],["#2f6fd6","Mavi"],["#d64545","Kırmızı"],["#3f9a4a","Yeşil"],["#e57a22","Turuncu"],["#7a4fc2","Mor"],["#d6457f","Pembe"],["#178f8f","Turkuaz"],["#4b5563","Gri"]];
+  var P=[["#667a2b",tx("ac0")],["#2f6fd6",tx("ac1")],["#d64545",tx("ac2")],["#3f9a4a",tx("ac3")],["#e57a22",tx("ac4")],["#7a4fc2",tx("ac5")],["#d6457f",tx("ac6")],["#178f8f",tx("ac7")],["#4b5563",tx("ac8")]];
   var cur=(SET.accent||"#667a2b").toLowerCase(),h='';
   if(MSG)h+='<div class="card win">'+esc(MSG)+'</div>';
-  if(IMP)h+='<div class="card win"><b>Yedek hazır:</b> '+IMP.hist.length+' oyun geçmişi, '+IMP.game.players.length+' oyuncu. Geri yüklersen şu anki kayıtlar silinir.<button class="p" style="width:100%;margin-top:8px" onclick="applyImp()">Geri yükle</button></div>';
-  h+='<h2>Fazlar</h2><div class="card"><div class="row sp"><b>'+esc(activeSet().name)+'</b><span class="mut">'+activeSet().phases.length+' faz</span></div><button class="p" style="width:100%;margin-top:10px" onclick="openSets(\'set\')">Fazları seç veya değiştir</button></div>';
-  h+='<h2>Görünüm</h2><div class="card"><div class="row">'+[["light","Açık"],["dark","Koyu"],["auto","Sistem"]].map(function(t){return'<button class="'+(SET.theme===t[0]?'p':'')+'" style="flex:1" onclick="setTheme(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
-  h+='<div class="q">Renk</div><div class="row" style="flex-wrap:wrap;gap:10px">'+P.map(function(c){var on=cur===c[0];return'<button aria-label="'+c[1]+'" onclick="setAccent(\''+c[0]+'\')" style="width:44px;height:44px;padding:0;border-radius:50%;background:'+c[0]+';border:'+(on?'4px solid var(--ink)':'1px solid var(--line)')+'"></button>'}).join('')+'</div>';
-  h+='<label class="row" style="margin-top:14px"><span class="mut">Başka renk seç</span><input type="color" value="'+cur+'" onchange="setAccent(this.value)" style="width:64px;height:42px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-left:auto"></label>';
-  h+='<button class="sm" style="margin-top:12px" onclick="resetTheme()">İlk haline döndür</button></div>';
-  h+='<h2>Ses ve titreşim</h2><div class="card"><label class="chk" style="margin:0"><input type="checkbox" '+(SET.vib?'checked':'')+' onchange="setVib(this.checked)"> Titreşim</label><label class="chk"><input type="checkbox" '+(SET.snd?'checked':'')+' onchange="setSnd(this.checked)"> Ses</label><div class="row" style="margin-top:12px"><span class="mut">Ses seviyesi</span><input type="range" min="0" max="100" value="'+SET.vol+'" onchange="setVol(this.value)" style="flex:1"></div></div>';
-  h+='<h2>Yedek</h2><div class="card"><div class="mut">Uygulamayı silersen kayıtlar da silinir. Yedek alırsan sonra geri yükleyebilirsin.</div><div class="row" style="margin-top:10px"><button class="p" style="flex:1" onclick="expB()">Yedek al</button><label style="flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer">Yedekten yükle<input type="file" accept=".json,application/json" style="display:none" onchange="impF(this)"></label></div>';
-  h+='<details style="margin-top:12px"><summary class="mut" style="cursor:pointer">Dosya çalışmazsa</summary><button style="width:100%;margin-top:8px" onclick="copyB()">Yedeği kopyala</button><textarea id="bt" rows="3" placeholder="Kopyaladığın yedeği buraya yapıştır" style="width:100%;margin-top:8px;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea><button style="width:100%;margin-top:8px" onclick="impT()">Yapıştırdığım yedeği oku</button></details></div>';
-  h+='<div class="mut" style="text-align:center;margin:22px 0 8px;font-size:14px">10 Aşama Puan Defteri · Sürüm '+VER+'<br>Ücretsiz ve reklamsız. Kayıtlar yalnızca bu telefonda durur.</div>';
+  if(IMP)h+='<div class="card win">'+tx("impReady",[IMP.hist.length,IMP.game.players.length])+'<button class="p" style="width:100%;margin-top:8px" onclick="applyImp()">'+tx("restore")+'</button></div>';
+  h+='<h2>'+tx("setPhasesH")+'</h2><div class="card"><div class="row sp"><b>'+esc(sl(activeSet().name))+'</b><span class="mut">'+tx("nPhases",[activeSet().phases.length])+'</span></div><button class="p" style="width:100%;margin-top:10px" onclick="openSets(\'set\')">'+tx("pickPhases")+'</button></div>';
+  h+='<h2>'+tx("looksH")+'</h2><div class="card"><div class="row">'+[["light",tx("light")],["dark",tx("dark")],["auto",tx("auto")]].map(function(q){return'<button class="'+(SET.theme===q[0]?'p':'')+'" style="flex:1" onclick="setTheme(\''+q[0]+'\')">'+q[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="q">'+tx("colorH")+'</div><div class="row" style="flex-wrap:wrap;gap:10px">'+P.map(function(c){var on=cur===c[0];return'<button aria-label="'+c[1]+'" onclick="setAccent(\''+c[0]+'\')" style="width:44px;height:44px;padding:0;border-radius:50%;background:'+c[0]+';border:'+(on?'4px solid var(--ink)':'1px solid var(--line)')+'"></button>'}).join('')+'</div>';
+  h+='<label class="row" style="margin-top:14px"><span class="mut">'+tx("otherColor")+'</span><input type="color" value="'+cur+'" onchange="setAccent(this.value)" style="width:64px;height:42px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-left:auto"></label>';
+  h+='<button class="sm" style="margin-top:12px" onclick="resetTheme()">'+tx("resetLook")+'</button></div>';
+  h+='<h2>'+tx("soundH")+'</h2><div class="card"><label class="chk" style="margin:0"><input type="checkbox" '+(SET.vib?'checked':'')+' onchange="setVib(this.checked)"> '+tx("vibration")+'</label><label class="chk"><input type="checkbox" '+(SET.snd?'checked':'')+' onchange="setSnd(this.checked)"> '+tx("sound")+'</label><div class="row" style="margin-top:12px"><span class="mut">'+tx("volume")+'</span><input type="range" min="0" max="100" value="'+SET.vol+'" onchange="setVol(this.value)" style="flex:1"></div></div>';
+  h+='<h2>'+tx("langH")+'</h2><div class="card"><div class="row">'+[["tr","Türkçe"],["de","Deutsch"],["en","English"]].map(function(q){return'<button class="'+(LANG===q[0]?'p':'')+'" style="flex:1" onclick="setLang(\''+q[0]+'\')">'+q[1]+'</button>'}).join('')+'</div></div>';
+  h+='<h2>'+tx("backupH")+'</h2><div class="card"><div class="mut">'+tx("backupHint")+'</div><div class="row" style="margin-top:10px"><button class="p" style="flex:1" onclick="expB()">'+tx("doBackup")+'</button><label style="flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer">'+tx("loadBackup")+'<input type="file" accept=".json,application/json" style="display:none" onchange="impF(this)"></label></div>';
+  h+='<details style="margin-top:12px"><summary class="mut" style="cursor:pointer">'+tx("fileFail")+'</summary><button style="width:100%;margin-top:8px" onclick="copyB()">'+tx("copyBackup")+'</button><textarea id="bt" rows="3" placeholder="'+tx("pastePh")+'" style="width:100%;margin-top:8px;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea><button style="width:100%;margin-top:8px" onclick="impT()">'+tx("readPasted")+'</button></details></div>';
+  h+='<div class="mut" style="text-align:center;margin:22px 0 8px;font-size:14px">'+tx("aboutLine",[VER])+'</div>';
   document.getElementById("app").innerHTML=h;
 }
 function G(t,n,c){return{t:t,n:n,c:c||"any",lo:1,hi:12,par:"any"}}
@@ -301,10 +381,14 @@ function PH(){if(S.started)return(S.phases&&S.phases.length)?S.phases:STD;return
 function NP(){return PH().length}
 function suf(n){return({1:"1'li",2:"2'li",3:"3'lü",4:"4'lü",5:"5'li",6:"6'lı",7:"7'li",8:"8'li",9:"9'lu",10:"10'lu",11:"11'li",12:"12'li"})[n]||n+"'li"}
 function gtext(g){
-  var b=g.t==="set"?suf(g.n)+" takım":g.t==="run"?suf(g.n)+" sıra":g.n+" kart";var m=[];
-  if(g.c==="same")m.push("aynı renk");else if(g.c==="diff")m.push("hepsi farklı renk");
-  if(g.lo>1&&g.hi<12)m.push(g.lo+"–"+g.hi+" arası");else if(g.lo>1)m.push(g.lo+" ve üstü");else if(g.hi<12)m.push(g.hi+" ve altı");
-  if(g.par==="even")m.push("çift sayılar");else if(g.par==="odd")m.push("tek sayılar");
+  var n=g.n,b;
+  if(LANG==="tr"){b=g.t==="set"?suf(n)+" takım":g.t==="run"?suf(n)+" sıra":n+" kart"}
+  else if(LANG==="de"){var Z={2:"Zwilling",3:"Drilling",4:"Vierling",5:"Fünfling",6:"Sechsling",7:"Siebenling",8:"Achtling"};b=g.t==="set"?(Z[n]||n+"er-Satz"):g.t==="run"?"Folge von "+n:n+" Karten"}
+  else{b=g.t==="set"?"set of "+n:g.t==="run"?"run of "+n:n+" cards"}
+  var m=[];
+  if(g.c==="same")m.push(tx("mSame"));else if(g.c==="diff")m.push(tx("mDiff"));
+  if(g.lo>1&&g.hi<12)m.push(tx("mRange",[g.lo,g.hi]));else if(g.lo>1)m.push(tx("mHigher",[g.lo]));else if(g.hi<12)m.push(tx("mLower",[g.hi]));
+  if(g.par==="even")m.push(tx("mEven"));else if(g.par==="odd")m.push(tx("mOdd"));
   return b+(m.length?" ("+m.join(", ")+")":"");
 }
 function ptext(p){var o=[],i=0;while(i<p.g.length){var k=JSON.stringify(p.g[i]),c=1;while(i+c<p.g.length&&JSON.stringify(p.g[i+c])===k)c++;o.push((c>1?c+" × ":"")+gtext(p.g[i]));i+=c}return o.join(" + ")}
@@ -320,17 +404,17 @@ function sample(g,off){
   else{var ord=shuf(n);for(i=0;i<n;i++){var ix=n===1?0:Math.round(ord[i]*(al.length-1)/(n-1));t.push(al[ix]+cs(i))}}
   return t;
 }
-function exHtml(p){return'<div class="ex">'+p.g.map(function(g,gi){var t=sample(g,gi*2);if(!t)return'<span style="color:var(--bad);font-size:15px">⚠ Bu şartla örnek yok</span>';return'<div class="mcs">'+t.map(function(x){var c=x.slice(-1);return'<span class="mc" style="background:'+CC[c]+(c==="y"?';color:#3a2f00':'')+'">'+x.slice(0,-1)+'</span>'}).join('')+'</div>'}).join('<span class="mut">+</span>')+'</div>'}
+function exHtml(p){return'<div class="ex">'+p.g.map(function(g,gi){var t=sample(g,gi*2);if(!t)return'<span style="color:var(--bad);font-size:15px">'+tx("noExample")+'</span>';return'<div class="mcs">'+t.map(function(x){var c=x.slice(-1);return'<span class="mc" style="background:'+CC[c]+(c==="y"?';color:#3a2f00':'')+'">'+x.slice(0,-1)+'</span>'}).join('')+'</div>'}).join('<span class="mut">+</span>')+'</div>'}
 function warns(p){
   var w=[],tot=0;
-  p.g.forEach(function(g,k){tot+=g.n;var al=allowed(g),q="Grup "+(k+1)+": ";
-    if(!al.length)w.push(q+"seçtiğin aralıkta bu türde sayı yok.");
-    if(g.t==="run"&&g.hi-g.lo+1<g.n)w.push(q+"sıra için aralık çok dar ("+(g.hi-g.lo+1)+" sayı, "+g.n+" kart gerekli).");
-    if(g.t==="set"&&g.c==="same"&&g.n>2)w.push(q+"aynı renkten aynı sayı en fazla 2 kart var.");
-    if(g.c==="diff"&&g.n>4)w.push(q+"en fazla 4 farklı renk var.");
-    if(g.t==="free"&&g.c==="same"&&al.length*2<g.n)w.push(q+"bu aralıkta aynı renkten yeterli kart yok.");
+  p.g.forEach(function(g,k){tot+=g.n;var al=allowed(g),q=k+1;
+    if(!al.length)w.push(tx("wNoNum",[q]));
+    if(g.t==="run"&&g.hi-g.lo+1<g.n)w.push(tx("wRunNarrow",[q,g.hi-g.lo+1,g.n]));
+    if(g.t==="set"&&g.c==="same"&&g.n>2)w.push(tx("wSameColorSet",[q]));
+    if(g.c==="diff"&&g.n>4)w.push(tx("wDiff4",[q]));
+    if(g.t==="free"&&g.c==="same"&&al.length*2<g.n)w.push(tx("wFewCards",[q]));
   });
-  if(tot>10)w.push("Toplam "+tot+" kart gerekli, ama elde 10 kart olur.");
+  if(tot>10)w.push(tx("wTotal",[tot]));
   return w;
 }
 var ED={pi:0,from:"game",pend:""};
@@ -369,50 +453,50 @@ function setRange(gi,k){
 function stp(l,v,d,i){return'<div class="row sp" style="margin-top:8px"><span>'+l+'</span><span class="row"><button class="sm" onclick="'+d+'">−</button><b style="min-width:30px;text-align:center">'+v+'</b><button class="sm" onclick="'+i+'">+</button></span></div>'}
 function renderSets(){
   var a=activeSet();
-  var h='<button class="sm" onclick="go(ED.from||\'game\')">← Geri</button><h2>Hangi fazlarla oynayalım?</h2><div class="mut" style="margin-bottom:10px">Seçtiğin liste bir sonraki oyunda kullanılır. Oyun sürerken fazlar değişmez.</div>';
-  [["std","Standart","Klasik 10 faz"],["hard","Zor","Yetişkinler için daha zor fazlar"],["mine","Benim listem","Fazları kendin yaz"]].forEach(function(o){
+  var h='<button class="sm" onclick="go(ED.from||\'game\')">'+tx("back")+'</button><h2>'+tx("whichQ")+'</h2><div class="mut" style="margin-bottom:10px">'+tx("setsHint")+'</div>';
+  [["std",tx("optStd"),tx("optStdD")],["hard",tx("optHard"),tx("optHardD")],["mine",tx("optMine"),tx("optMineD")]].forEach(function(o){
     var on=isOn(o[0]);
     h+='<button class="opt'+(on?' sel':'')+'" onclick="useSet(\''+o[0]+'\')"><b>'+(on?'✓ ':'')+o[1]+'</b><span class="mut">'+o[2]+'</span></button>';
   });
-  h+='<h2>'+esc(a.name)+' · '+a.phases.length+' faz</h2>';
+  h+='<h2>'+esc(tx("listHead",[sl(a.name),a.phases.length]))+'</h2>';
   a.phases.forEach(function(p,i){
     h+='<div class="card"><b>'+(i+1)+'. '+esc(ptext(p))+'</b>'+exHtml(p);
     var w=warns(p);if(w.length)h+='<div style="color:var(--bad);font-size:15px;margin-bottom:6px">⚠ '+esc(w[0])+'</div>';
-    if(!a.b)h+='<div class="row"><button class="sm p" onclick="editPh('+i+')">Değiştir</button><button class="sm" style="'+(ED.pend==="p"+i?'color:var(--bad)':'')+'" onclick="delPh('+i+')">'+(ED.pend==="p"+i?'Emin misin?':'Sil')+'</button></div>';
+    if(!a.b)h+='<div class="row"><button class="sm p" onclick="editPh('+i+')">'+tx("change")+'</button><button class="sm" style="'+(ED.pend==="p"+i?'color:var(--bad)':'')+'" onclick="delPh('+i+')">'+(ED.pend==="p"+i?tx("sure2"):tx("del"))+'</button></div>';
     h+='</div>';
   });
   if(!a.b){
-    if(a.phases.length<12)h+='<button class="p" style="width:100%" onclick="addPh()">+ Faz ekle</button>';
-    h+='<div class="card" style="margin-top:14px"><div class="mut">Listeyi baştan yaz:</div><div class="row" style="margin-top:8px"><button class="sm" style="flex:1" onclick="resetMine(\'std\')">'+(ED.pend==="rstd"?'Emin misin?':'Standart fazlarla')+'</button><button class="sm" style="flex:1" onclick="resetMine(\'hard\')">'+(ED.pend==="rhard"?'Emin misin?':'Zor fazlarla')+'</button></div></div>';
+    if(a.phases.length<12)h+='<button class="p" style="width:100%" onclick="addPh()">'+tx("addPhase")+'</button>';
+    h+='<div class="card" style="margin-top:14px"><div class="mut">'+tx("rewrite")+'</div><div class="row" style="margin-top:8px"><button class="sm" style="flex:1" onclick="resetMine(\'std\')">'+(ED.pend==="rstd"?tx("sure2"):tx("withStd"))+'</button><button class="sm" style="flex:1" onclick="resetMine(\'hard\')">'+(ED.pend==="rhard"?tx("sure2"):tx("withHard"))+'</button></div></div>';
   }
   document.getElementById("app").innerHTML=h;
 }
 function pills(gi,k,cur,list){return'<div class="row" style="flex-wrap:wrap;gap:6px">'+list.map(function(o){return'<button class="pill'+(cur===o[0]?' on':'')+'" onclick="'+(k==="rng"?'setRange('+gi+',\''+o[0]+'\')':'gs('+gi+',\''+k+'\',\''+o[0]+'\')')+'">'+o[1]+'</button>'}).join('')+'</div>'}
 function grpEd(g,gi,np){
-  var h='<div class="card"><div class="row sp"><b>'+(np>1?(gi+1)+'. grup':'Kartlar')+'</b>'+(np>1?'<button class="sm" onclick="delG('+gi+')">Bu grubu sil</button>':'')+'</div>';
-  h+='<div class="q">Kaç kart?</div><div class="row"><button class="sm" onclick="gn('+gi+',-1)">−</button><b style="min-width:36px;text-align:center;font-size:22px">'+g.n+'</b><button class="sm" onclick="gn('+gi+',1)">+</button></div>';
-  h+='<div class="q">Kartlar nasıl olsun?</div>'+[["set","Aynı sayı","7 - 7 - 7"],["run","Ardışık sayılar","3 - 4 - 5 - 6"],["free","Fark etmez","Sayı şartı yok"]].map(function(o){return'<button class="opt'+(g.t===o[0]?' sel':'')+'" onclick="gs('+gi+',\'t\',\''+o[0]+'\')"><b>'+o[1]+'</b><span class="mut">'+o[2]+'</span></button>'}).join('');
-  h+='<div class="q">Renk</div>'+pills(gi,"c",g.c,[["any","Fark etmez"],["same","Hepsi aynı renk"],["diff","Hepsi farklı renk"]]);
-  var rk=rangeKey(g),rl=[["all","Hepsi"],["big","Büyükler (11–12)"],["small","Küçükler (1–3)"]];
-  if(g.t!=="run")rl.push(["even","Sadece çift"],["odd","Sadece tek"]);
-  rl.push(["custom","Kendim seçeyim"]);
-  h+='<div class="q">Hangi sayılar olabilir?</div>'+pills(gi,"rng",rk,rl);
-  if(rk==="custom")h+=stp("En küçük sayı",g.lo,"glo("+gi+",-1)","glo("+gi+",1)")+stp("En büyük sayı",g.hi,"ghi("+gi+",-1)","ghi("+gi+",1)");
+  var h='<div class="card"><div class="row sp"><b>'+(np>1?tx("groupN",[gi+1]):tx("cards"))+'</b>'+(np>1?'<button class="sm" onclick="delG('+gi+')">'+tx("delGroup")+'</button>':'')+'</div>';
+  h+='<div class="q">'+tx("howMany")+'</div><div class="row"><button class="sm" onclick="gn('+gi+',-1)">−</button><b style="min-width:36px;text-align:center;font-size:22px">'+g.n+'</b><button class="sm" onclick="gn('+gi+',1)">+</button></div>';
+  h+='<div class="q">'+tx("howShould")+'</div>'+[["set",tx("sameNum"),"7 - 7 - 7"],["run",tx("runNum"),"3 - 4 - 5 - 6"],["free",tx("anyNum"),tx("anyNumD")]].map(function(o){return'<button class="opt'+(g.t===o[0]?' sel':'')+'" onclick="gs('+gi+',\'t\',\''+o[0]+'\')"><b>'+o[1]+'</b><span class="mut">'+o[2]+'</span></button>'}).join('');
+  h+='<div class="q">'+tx("colorH")+'</div>'+pills(gi,"c",g.c,[["any",tx("cAny")],["same",tx("cSame")],["diff",tx("cDiff")]]);
+  var rk=rangeKey(g),rl=[["all",tx("rAll")],["big",tx("rBig")],["small",tx("rSmall")]];
+  if(g.t!=="run")rl.push(["even",tx("rEven")],["odd",tx("rOdd")]);
+  rl.push(["custom",tx("rCustom")]);
+  h+='<div class="q">'+tx("whichNums")+'</div>'+pills(gi,"rng",rk,rl);
+  if(rk==="custom")h+=stp(tx("minNum"),g.lo,"glo("+gi+",-1)","glo("+gi+",1)")+stp(tx("maxNum"),g.hi,"ghi("+gi+",-1)","ghi("+gi+",1)");
   return h+'</div>';
 }
 function renderPhEdit(){
   var s=mine(),p=s.phases[ED.pi];
   if(!p){renderSets();return}
-  var h='<button class="sm" onclick="go(\'sets\')">← Fazlar</button><h2>'+(ED.pi+1)+'. faz</h2>';
-  h+='<div class="card"><div class="mut">Böyle olacak:</div><b>'+esc(ptext(p))+'</b>'+exHtml(p);
+  var h='<button class="sm" onclick="go(\'sets\')">'+tx("backPhases")+'</button><h2>'+tx("phaseTitle",[ED.pi+1])+'</h2>';
+  h+='<div class="card"><div class="mut">'+tx("willBe")+'</div><b>'+esc(ptext(p))+'</b>'+exHtml(p);
   warns(p).forEach(function(x){h+='<div style="color:var(--bad);font-size:15px;margin-top:4px">⚠ '+esc(x)+'</div>'});
   h+='</div>';
   p.g.forEach(function(g,gi){h+=grpEd(g,gi,p.g.length)});
-  if(p.g.length<3)h+='<button style="width:100%;margin-bottom:10px" onclick="addG()">+ Bir grup daha ekle</button>';
-  h+='<button class="p" style="width:100%" onclick="go(\'sets\')">Bitti</button>';
+  if(p.g.length<3)h+='<button style="width:100%;margin-bottom:10px" onclick="addG()">'+tx("moreGroup")+'</button>';
+  h+='<button class="p" style="width:100%" onclick="go(\'sets\')">'+tx("done")+'</button>';
   document.getElementById("app").innerHTML=h;
 }
-applyTheme();resetDraft();render();
+applyTheme();applyLang();resetDraft();render();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
