@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>10 Aşama Puan Defteri</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#667a2b">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap"><style>
 :root{color-scheme:light;--onacc:#fff;--accl:#b9c48a;--accm:#8a9c47;--bg:#f4f4e8;--card:#fffffa;--ink:#262a1c;--mut:#555a42;--line:#dee0c8;--acc:#667a2b;--acc2:#e9edcf;--ok:#46661a;--bad:#b4501a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,sans-serif;padding:14px;max-width:560px;margin-inline:auto}
+html{background:var(--bg);min-height:100%}body{min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,sans-serif;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-width:560px;margin-inline:auto}
 .logo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.logo svg{flex:none}.lt{font-family:'Montserrat','Arial Black',system-ui,sans-serif;font-style:italic;text-transform:uppercase;white-space:nowrap;font-size:min(10vw,44px);font-weight:900;letter-spacing:-.01em;color:var(--acc);line-height:1.1}.lt2{font-family:'Montserrat','Arial Black',system-ui,sans-serif;font-style:italic;text-transform:uppercase;white-space:nowrap;font-size:min(6.2vw,26px);font-weight:900;letter-spacing:.03em;color:var(--mut);line-height:1.1;margin-top:3px}.ls{font-size:15px;color:var(--mut)}.av{width:96px;height:128px;border-radius:10px;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
 .tabs{display:flex;gap:6px;margin:0 0 4px}.tabs button{flex:1;min-width:0;padding:10px 0;font-size:15px}.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}.ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0 4px}.mcs{display:flex;padding-left:4px}.mc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:38px;margin-left:-4px;border:2px solid var(--card);border-radius:6px;color:#fff;font-weight:700;font-size:15px;font-family:system-ui,sans-serif}
 .opt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px}.opt .mut{display:block;font-size:15px}.opt.sel{border:2px solid var(--acc);background:var(--acc2)}.q{font-weight:600;margin:16px 0 8px}.pill{padding:8px 14px;border-radius:20px;font-size:16px}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}.rl summary{cursor:pointer;font-size:18px}
@@ -63,7 +63,7 @@ setStd:"Standart",setHard:"Zor (yetişkin)",setMine:"Benim listem",
 histH:"Geçmiş oyunlar",histEmpty:"Henüz biten oyun yok. Bir oyun bittiğinde burada otomatik kaydedilir.",rounds:"{0} el",scoreLine:"<b>{0}</b> puan · {1}/{2} faz",
 statH:"Oyuncu istatistikleri",statEmpty:"Henüz veri yok. Oyunlar bittikçe burası dolar.",thPlayer:"Oyuncu",thGames:"Oyun",thWins:"Galibiyet",thAvg:"Ort. puan",thBest:"En iyi",statNote:"Ortalama ve en iyi: oyun sonu toplam puan (düşük olan iyidir).",
 msgDl:"Yedek dosyası indirildi (İndirilenler klasörü).",msgDlFail:"İndirme çalışmadı, Kopyala'yı dene.",msgCopied:"Yedek kopyalandı. Bir yere yapıştırıp sakla.",msgCopyDenied:"Kopyalama izni verilmedi.",msgCopyFail:"Kopyalama çalışmadı.",msgNotBackup:"Bu bir 10 Aşama yedeği değil.",msgUnread:"Yedek okunamadı.",msgRestored:"Yedek geri yüklendi.",
-setPhasesH:"Fazlar",pickPhases:"Fazları seç veya değiştir",looksH:"Görünüm",light:"Açık",dark:"Koyu",auto:"Sistem",colorH:"Renk",otherColor:"Başka renk seç",resetLook:"İlk haline döndür",soundH:"Ses ve titreşim",vibration:"Titreşim",sound:"Ses",volume:"Ses seviyesi",langH:"Dil",
+setPhasesH:"Fazlar",pickPhases:"Fazları seç veya değiştir",looksH:"Görünüm",light:"Açık",dark:"Koyu",auto:"Sistem",colorH:"Renk",otherColor:"Başka renk seç",resetLook:"İlk haline döndür",soundH:"Ses ve titreşim",vibration:"Titreşim",awake:"Ekran hep açık kalsın",sound:"Ses",volume:"Ses seviyesi",langH:"Dil",
 backupH:"Yedek",backupHint:"Uygulamayı silersen kayıtlar da silinir. Yedek alırsan sonra geri yükleyebilirsin.",doBackup:"Yedek al",loadBackup:"Yedekten yükle",fileFail:"Dosya çalışmazsa",copyBackup:"Yedeği kopyala",pastePh:"Kopyaladığın yedeği buraya yapıştır",readPasted:"Yapıştırdığım yedeği oku",
 aboutLine:"10 Aşama Puan Defteri · Sürüm {0}<br>Ücretsiz ve reklamsız. Kayıtlar yalnızca bu telefonda durur.",impReady:"<b>Yedek hazır:</b> {0} oyun geçmişi, {1} oyuncu. Geri yüklersen şu anki kayıtlar silinir.",restore:"Geri yükle",
 back:"← Geri",whichQ:"Hangi fazlarla oynayalım?",setsHint:"Seçtiğin liste bir sonraki oyunda kullanılır. Oyun sürerken fazlar değişmez.",optStd:"Standart",optStdD:"Klasik 10 faz",optHard:"Zor",optHardD:"Yetişkinler için daha zor fazlar",optMine:"Benim listem",optMineD:"Fazları kendin yaz",
@@ -85,7 +85,7 @@ setStd:"Standard",setHard:"Schwer (Erwachsene)",setMine:"Meine Liste",
 histH:"Gespielte Spiele",histEmpty:"Noch kein Spiel beendet. Beendete Spiele werden hier automatisch gespeichert.",rounds:"{0} Runden",scoreLine:"<b>{0}</b> Punkte · {1}/{2} Phasen",
 statH:"Spielerstatistik",statEmpty:"Noch keine Daten. Das füllt sich mit beendeten Spielen.",thPlayer:"Spieler",thGames:"Spiele",thWins:"Siege",thAvg:"Ø Punkte",thBest:"Beste",statNote:"Durchschnitt und Beste: Gesamtpunkte am Spielende (weniger ist besser).",
 msgDl:"Sicherungsdatei heruntergeladen (Ordner „Downloads“).",msgDlFail:"Download hat nicht geklappt, probiere „Sicherung kopieren“.",msgCopied:"Sicherung kopiert. Füge sie irgendwo ein und bewahre sie auf.",msgCopyDenied:"Kopieren wurde nicht erlaubt.",msgCopyFail:"Kopieren hat nicht geklappt.",msgNotBackup:"Das ist keine Sicherung dieser App.",msgUnread:"Die Sicherung konnte nicht gelesen werden.",msgRestored:"Sicherung wiederhergestellt.",
-setPhasesH:"Phasen",pickPhases:"Phasen wählen oder ändern",looksH:"Aussehen",light:"Hell",dark:"Dunkel",auto:"System",colorH:"Farbe",otherColor:"Andere Farbe wählen",resetLook:"Auf Standard zurücksetzen",soundH:"Ton und Vibration",vibration:"Vibration",sound:"Ton",volume:"Lautstärke",langH:"Sprache",
+setPhasesH:"Phasen",pickPhases:"Phasen wählen oder ändern",looksH:"Aussehen",light:"Hell",dark:"Dunkel",auto:"System",colorH:"Farbe",otherColor:"Andere Farbe wählen",resetLook:"Auf Standard zurücksetzen",soundH:"Ton und Vibration",vibration:"Vibration",awake:"Bildschirm bleibt an",sound:"Ton",volume:"Lautstärke",langH:"Sprache",
 backupH:"Sicherung",backupHint:"Wenn du die App löschst, sind auch die Daten weg. Mit einer Sicherung kannst du sie wiederherstellen.",doBackup:"Sicherung erstellen",loadBackup:"Sicherung laden",fileFail:"Wenn die Datei nicht klappt",copyBackup:"Sicherung kopieren",pastePh:"Kopierte Sicherung hier einfügen",readPasted:"Eingefügte Sicherung lesen",
 aboutLine:"10 Phasen Punkteblock · Version {0}<br>Kostenlos und werbefrei. Die Daten bleiben nur auf diesem Handy.",impReady:"<b>Sicherung bereit:</b> {0} Spiele im Verlauf, {1} Spieler. Beim Wiederherstellen werden die aktuellen Daten ersetzt.",restore:"Wiederherstellen",
 back:"← Zurück",whichQ:"Mit welchen Phasen spielen wir?",setsHint:"Die gewählte Liste gilt für das nächste Spiel. Während eines Spiels ändern sich die Phasen nicht.",optStd:"Standard",optStdD:"Klassische 10 Phasen",optHard:"Schwer",optHardD:"Schwerere Phasen für Erwachsene",optMine:"Meine Liste",optMineD:"Schreib die Phasen selbst",
@@ -107,7 +107,7 @@ setStd:"Standard",setHard:"Hard (adults)",setMine:"My list",
 histH:"Past games",histEmpty:"No finished games yet. Finished games are saved here automatically.",rounds:"{0} rounds",scoreLine:"<b>{0}</b> pts · {1}/{2} phases",
 statH:"Player stats",statEmpty:"No data yet. This fills up as games finish.",thPlayer:"Player",thGames:"Games",thWins:"Wins",thAvg:"Avg. pts",thBest:"Best",statNote:"Average and best: total score at game end (lower is better).",
 msgDl:"Backup file downloaded (Downloads folder).",msgDlFail:"Download failed, try Copy backup.",msgCopied:"Backup copied. Paste it somewhere safe.",msgCopyDenied:"Copy permission was denied.",msgCopyFail:"Copy did not work.",msgNotBackup:"This is not a backup of this app.",msgUnread:"Could not read the backup.",msgRestored:"Backup restored.",
-setPhasesH:"Phases",pickPhases:"Choose or change phases",looksH:"Appearance",light:"Light",dark:"Dark",auto:"System",colorH:"Color",otherColor:"Pick another color",resetLook:"Restore default",soundH:"Sound and vibration",vibration:"Vibration",sound:"Sound",volume:"Volume",langH:"Language",
+setPhasesH:"Phases",pickPhases:"Choose or change phases",looksH:"Appearance",light:"Light",dark:"Dark",auto:"System",colorH:"Color",otherColor:"Pick another color",resetLook:"Restore default",soundH:"Sound and vibration",vibration:"Vibration",awake:"Screen stays on",sound:"Sound",volume:"Volume",langH:"Language",
 backupH:"Backup",backupHint:"If you delete the app, your records are deleted too. With a backup you can restore them.",doBackup:"Back up",loadBackup:"Restore",fileFail:"If the file does not work",copyBackup:"Copy backup",pastePh:"Paste the copied backup here",readPasted:"Read pasted backup",
 aboutLine:"10 Phases Score Pad · Version {0}<br>Free and ad-free. Your data stays on this phone only.",impReady:"<b>Backup ready:</b> {0} games in history, {1} players. Restoring replaces your current data.",restore:"Restore",
 back:"← Back",whichQ:"Which phases shall we play?",setsHint:"The chosen list is used in the next game. Phases do not change during a game.",optStd:"Standard",optStdD:"Classic 10 phases",optHard:"Hard",optHardD:"Harder phases for adults",optMine:"My list",optMineD:"Write your own phases",
@@ -174,7 +174,7 @@ function renderGame(){
   h+='<h2>'+tx("standings",[S.rounds.length])+'</h2><div class="mut" style="margin-bottom:8px">'+tx("tapHint")+'</div>';
   rk.forEach(function(i,pos){
     var f=finished(i);
-    h+='<div class="card row'+(over&&pos===0?' win':'')+'" style="border-left:8px solid '+col(i)+'"><div class="rank">'+(pos+1)+'</div><div style="cursor:pointer" onclick="openPick('+i+')">'+av(i)+'</div><div><b>'+esc(S.players[i])+'</b><div class="mut">'+(f?tx("allDone"):tx("phaseLine",[phase(i),esc(pname(phase(i)))]))+'</div></div><div class="score">'+total(i)+'</div></div>';
+    h+='<div class="card row'+(over&&pos===0?' win':'')+'" style="border-left:8px solid '+col(i)+'"><div class="rank">'+(pos+1)+'</div><div style="cursor:pointer;flex:none" onclick="openPick('+i+')">'+av(i)+'</div><div style="flex:1;min-width:0"><b>'+esc(S.players[i])+'</b><div class="mut">'+(f?tx("allDone"):tx("phaseLine",[phase(i),esc(pname(phase(i)))]))+'</div></div><div class="score">'+total(i)+'</div></div>';
   });
   if(over){
     h+='<div class="card win"><b>'+tx("gameOver")+'</b> '+tx("winnerLine",[esc(S.players[rk[0]])])+'</div>';
@@ -234,7 +234,13 @@ function newGame(keep){
   S.saved=false;S.rounds=[];snap();if(!keep){S.players=[];S.photos=[];S.colors=[];S.started=false}
   resetDraft();save();render();
 }
-var VER="1.6.0";
+var VER="1.6.1";
+var WL=null;
+function wake(){try{if(!SET.awake||!navigator.wakeLock||document.visibilityState!=="visible"||WL)return;navigator.wakeLock.request("screen").then(function(l){WL=l;l.addEventListener("release",function(){WL=null})}).catch(function(){})}catch(e){}}
+function unwake(){try{if(WL){WL.release();WL=null}}catch(e){}}
+function setAwake(c){SET.awake=c;saveSet();if(c)wake();else unwake()}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")wake()});
+document.addEventListener("pointerdown",wake);
 var V="game",MSG="",IMP=null,pendH=0;
 var SET=normSet(null);try{var rs=localStorage.getItem("phase10_set");if(rs)SET=normSet(JSON.parse(rs))}catch(e){}
 var LANG=SET.lang;
@@ -309,7 +315,7 @@ function applyImp(){
   IMP=null;save();saveH();saveSet();resetDraft();MSG=tx("msgRestored");V="set";render();
 }
 function setVib(c){SET.vib=c;saveSet();if(c)vib(30)}
-function normSet(o){var d={vib:true,snd:true,vol:60,theme:"light",accent:"",set:"std",lang:detLang()};if(o){d.lang=["tr","de","en"].indexOf(o.lang)>-1?o.lang:detLang();d.vib=o.vib!==false;d.snd=o.snd!==false;var v=parseInt(o.vol,10);d.vol=v>=0&&v<=100?v:60;d.theme=["light","dark","auto"].indexOf(o.theme)>-1?o.theme:"light";d.accent=/^#[0-9a-f]{6}$/i.test(o.accent||"")?o.accent.toLowerCase():"";d.set=/^(std|hard|c\d+)$/.test(o.set||"")?o.set:"std"}return d}
+function normSet(o){var d={vib:true,snd:true,vol:60,theme:"light",accent:"",set:"std",lang:detLang(),awake:true};if(o){d.awake=o.awake!==false;d.lang=["tr","de","en"].indexOf(o.lang)>-1?o.lang:detLang();d.vib=o.vib!==false;d.snd=o.snd!==false;var v=parseInt(o.vol,10);d.vol=v>=0&&v<=100?v:60;d.theme=["light","dark","auto"].indexOf(o.theme)>-1?o.theme:"light";d.accent=/^#[0-9a-f]{6}$/i.test(o.accent||"")?o.accent.toLowerCase():"";d.set=/^(std|hard|c\d+)$/.test(o.set||"")?o.set:"std"}return d}
 function h2r(h){h=h.replace("#","");return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
 function r2h(r){return"#"+r.map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
 function mixc(a,b,t){var A=h2r(a),B=h2r(b);return r2h(A.map(function(x,i){return Math.round(x+(B[i]-x)*t)}))}
@@ -360,7 +366,7 @@ function renderSet(){
   h+='<div class="q">'+tx("colorH")+'</div><div class="row" style="flex-wrap:wrap;gap:10px">'+P.map(function(c){var on=cur===c[0];return'<button aria-label="'+c[1]+'" onclick="setAccent(\''+c[0]+'\')" style="width:44px;height:44px;padding:0;border-radius:50%;background:'+c[0]+';border:'+(on?'4px solid var(--ink)':'1px solid var(--line)')+'"></button>'}).join('')+'</div>';
   h+='<label class="row" style="margin-top:14px"><span class="mut">'+tx("otherColor")+'</span><input type="color" value="'+cur+'" onchange="setAccent(this.value)" style="width:64px;height:42px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-left:auto"></label>';
   h+='<button class="sm" style="margin-top:12px" onclick="resetTheme()">'+tx("resetLook")+'</button></div>';
-  h+='<h2>'+tx("soundH")+'</h2><div class="card"><label class="chk" style="margin:0"><input type="checkbox" '+(SET.vib?'checked':'')+' onchange="setVib(this.checked)"> '+tx("vibration")+'</label><label class="chk"><input type="checkbox" '+(SET.snd?'checked':'')+' onchange="setSnd(this.checked)"> '+tx("sound")+'</label><div class="row" style="margin-top:12px"><span class="mut">'+tx("volume")+'</span><input type="range" min="0" max="100" value="'+SET.vol+'" onchange="setVol(this.value)" style="flex:1"></div></div>';
+  h+='<h2>'+tx("soundH")+'</h2><div class="card"><label class="chk" style="margin:0"><input type="checkbox" '+(SET.vib?'checked':'')+' onchange="setVib(this.checked)"> '+tx("vibration")+'</label><label class="chk"><input type="checkbox" '+(SET.awake?'checked':'')+' onchange="setAwake(this.checked)"> '+tx("awake")+'</label><label class="chk"><input type="checkbox" '+(SET.snd?'checked':'')+' onchange="setSnd(this.checked)"> '+tx("sound")+'</label><div class="row" style="margin-top:12px"><span class="mut">'+tx("volume")+'</span><input type="range" min="0" max="100" value="'+SET.vol+'" onchange="setVol(this.value)" style="flex:1"></div></div>';
   h+='<h2>'+tx("langH")+'</h2><div class="card"><div class="row">'+[["tr","Türkçe"],["de","Deutsch"],["en","English"]].map(function(q){return'<button class="'+(LANG===q[0]?'p':'')+'" style="flex:1" onclick="setLang(\''+q[0]+'\')">'+q[1]+'</button>'}).join('')+'</div></div>';
   h+='<h2>'+tx("backupH")+'</h2><div class="card"><div class="mut">'+tx("backupHint")+'</div><div class="row" style="margin-top:10px"><button class="p" style="flex:1" onclick="expB()">'+tx("doBackup")+'</button><label style="flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer">'+tx("loadBackup")+'<input type="file" accept=".json,application/json" style="display:none" onchange="impF(this)"></label></div>';
   h+='<details style="margin-top:12px"><summary class="mut" style="cursor:pointer">'+tx("fileFail")+'</summary><button style="width:100%;margin-top:8px" onclick="copyB()">'+tx("copyBackup")+'</button><textarea id="bt" rows="3" placeholder="'+tx("pastePh")+'" style="width:100%;margin-top:8px;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea><button style="width:100%;margin-top:8px" onclick="impT()">'+tx("readPasted")+'</button></details></div>';
@@ -496,7 +502,7 @@ function renderPhEdit(){
   h+='<button class="p" style="width:100%" onclick="go(\'sets\')">'+tx("done")+'</button>';
   document.getElementById("app").innerHTML=h;
 }
-applyTheme();applyLang();resetDraft();render();
+applyTheme();applyLang();resetDraft();render();wake();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
