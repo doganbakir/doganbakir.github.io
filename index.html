@@ -30,7 +30,7 @@ input[type=text],input[type=number]{font:inherit;width:100%;padding:10px;border-
 .score{font-size:28px;font-weight:700;margin-left:auto}
 .ph{font-size:15px;background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 9px;white-space:nowrap}
 .win{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
-.mk{width:68px;height:90px;padding:6px 2px;border:3px solid var(--card);border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 2px 5px rgba(0,0,0,.25);font-family:system-ui,sans-serif;cursor:pointer}.mk b{font-size:21px;line-height:1.1;margin-top:6px}.mk small{font-size:12px;min-height:14px;line-height:1}.mk i{font-style:normal;font-weight:700;font-size:17px;background:rgba(255,255,255,.25);border-radius:6px;padding:0 6px}
+.kw{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;min-width:66px}.kc{width:50px;height:68px;border:2px solid var(--card);border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.3);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chips button{flex:1;min-width:62px}
 table{width:100%;border-collapse:collapse;font-size:16px}
@@ -64,7 +64,7 @@ setStd:"Standart",setHard:"Zor (yetişkin)",setMine:"Benim listem",
 histH:"Geçmiş oyunlar",histEmpty:"Henüz biten oyun yok. Bir oyun bittiğinde burada otomatik kaydedilir.",rounds:"{0} el",scoreLine:"<b>{0}</b> puan · {1}/{2} faz",
 statH:"Oyuncu istatistikleri",statEmpty:"Henüz veri yok. Oyunlar bittikçe burası dolar.",thPlayer:"Oyuncu",thGames:"Oyun",thWins:"Galibiyet",thAvg:"Ort. puan",thBest:"En iyi",statNote:"Ortalama ve en iyi: oyun sonu toplam puan (düşük olan iyidir).",
 msgDl:"Yedek dosyası indirildi (İndirilenler klasörü).",msgDlFail:"İndirme çalışmadı, Kopyala'yı dene.",msgCopied:"Yedek kopyalandı. Bir yere yapıştırıp sakla.",msgCopyDenied:"Kopyalama izni verilmedi.",msgCopyFail:"Kopyalama çalışmadı.",msgNotBackup:"Bu bir 10 Aşama yedeği değil.",msgUnread:"Yedek okunamadı.",msgRestored:"Yedek geri yüklendi.",
-setPhasesH:"Fazlar",pickPhases:"Fazları seç veya değiştir",looksH:"Görünüm",light:"Açık",dark:"Koyu",auto:"Sistem",colorH:"Renk",otherColor:"Başka renk seç",resetLook:"İlk haline döndür",soundH:"Ses ve titreşim",vibration:"Titreşim",awake:"Ekran hep açık kalsın",chipSkipL:"Atla",chipWildL:"Joker",logOpen:"Yenilikleri gör",logH:"Sürüm notları",logNow:"şu anki",rosterNone:"Kayıtlı kişi yok. Eklediğin kişiler burada listelenir, sonra dokunarak seçersin.",rosterTap:"Kayıtlı kişiler (dokun, oyuna ekle)",peopleH:"Kişiler",peopleHint:"Oyuna eklediğin kişiler fotoğrafı ve rengiyle burada saklanır. Bir sonraki oyunda tek dokunuşla eklersin.",peopleEmpty:"Henüz kayıtlı kişi yok.",sound:"Ses",volume:"Ses seviyesi",langH:"Dil",
+setPhasesH:"Fazlar",pickPhases:"Fazları seç veya değiştir",looksH:"Görünüm",light:"Açık",dark:"Koyu",auto:"Sistem",colorH:"Renk",otherColor:"Başka renk seç",resetLook:"İlk haline döndür",soundH:"Ses ve titreşim",vibration:"Titreşim",awake:"Ekran hep açık kalsın",setKids:"Çocuk",optKids:"Çocuk",optKidsD:"5 kolay faz, çocuklar için",chipSkipL:"Atla",chipWildL:"Joker",logOpen:"Yenilikleri gör",logH:"Sürüm notları",logNow:"şu anki",rosterNone:"Kayıtlı kişi yok. Eklediğin kişiler burada listelenir, sonra dokunarak seçersin.",rosterTap:"Kayıtlı kişiler (dokun, oyuna ekle)",peopleH:"Kişiler",peopleHint:"Oyuna eklediğin kişiler fotoğrafı ve rengiyle burada saklanır. Bir sonraki oyunda tek dokunuşla eklersin.",peopleEmpty:"Henüz kayıtlı kişi yok.",sound:"Ses",volume:"Ses seviyesi",langH:"Dil",
 backupH:"Yedek",backupHint:"Uygulamayı silersen kayıtlar da silinir. Yedek alırsan sonra geri yükleyebilirsin.",doBackup:"Yedek al",loadBackup:"Yedekten yükle",fileFail:"Dosya çalışmazsa",copyBackup:"Yedeği kopyala",pastePh:"Kopyaladığın yedeği buraya yapıştır",readPasted:"Yapıştırdığım yedeği oku",
 aboutLine:"10 Aşama Puan Defteri · Sürüm {0}<br>Ücretsiz ve reklamsız. Kayıtlar yalnızca bu telefonda durur.",impReady:"<b>Yedek hazır:</b> {0} oyun geçmişi, {1} oyuncu. Geri yüklersen şu anki kayıtlar silinir.",restore:"Geri yükle",
 back:"← Geri",whichQ:"Hangi fazlarla oynayalım?",setsHint:"Seçtiğin liste bir sonraki oyunda kullanılır. Oyun sürerken fazlar değişmez.",optStd:"Standart",optStdD:"Klasik 10 faz",optHard:"Zor",optHardD:"Yetişkinler için daha zor fazlar",optMine:"Benim listem",optMineD:"Fazları kendin yaz",
@@ -86,7 +86,7 @@ setStd:"Standard",setHard:"Schwer (Erwachsene)",setMine:"Meine Liste",
 histH:"Gespielte Spiele",histEmpty:"Noch kein Spiel beendet. Beendete Spiele werden hier automatisch gespeichert.",rounds:"{0} Runden",scoreLine:"<b>{0}</b> Punkte · {1}/{2} Phasen",
 statH:"Spielerstatistik",statEmpty:"Noch keine Daten. Das füllt sich mit beendeten Spielen.",thPlayer:"Spieler",thGames:"Spiele",thWins:"Siege",thAvg:"Ø Punkte",thBest:"Beste",statNote:"Durchschnitt und Beste: Gesamtpunkte am Spielende (weniger ist besser).",
 msgDl:"Sicherungsdatei heruntergeladen (Ordner „Downloads“).",msgDlFail:"Download hat nicht geklappt, probiere „Sicherung kopieren“.",msgCopied:"Sicherung kopiert. Füge sie irgendwo ein und bewahre sie auf.",msgCopyDenied:"Kopieren wurde nicht erlaubt.",msgCopyFail:"Kopieren hat nicht geklappt.",msgNotBackup:"Das ist keine Sicherung dieser App.",msgUnread:"Die Sicherung konnte nicht gelesen werden.",msgRestored:"Sicherung wiederhergestellt.",
-setPhasesH:"Phasen",pickPhases:"Phasen wählen oder ändern",looksH:"Aussehen",light:"Hell",dark:"Dunkel",auto:"System",colorH:"Farbe",otherColor:"Andere Farbe wählen",resetLook:"Auf Standard zurücksetzen",soundH:"Ton und Vibration",vibration:"Vibration",awake:"Bildschirm bleibt an",chipSkipL:"Aussetzen",chipWildL:"Joker",logOpen:"Neuigkeiten ansehen",logH:"Versionshinweise",logNow:"aktuell",rosterNone:"Keine gespeicherten Personen. Hinzugefügte Personen erscheinen hier und lassen sich per Tipp auswählen.",rosterTap:"Gespeicherte Personen (tippen, zum Spiel hinzufügen)",peopleH:"Personen",peopleHint:"Personen, die du zu einem Spiel hinzufügst, bleiben mit Foto und Farbe hier gespeichert. Beim nächsten Spiel fügst du sie mit einem Tipp hinzu.",peopleEmpty:"Noch keine gespeicherten Personen.",sound:"Ton",volume:"Lautstärke",langH:"Sprache",
+setPhasesH:"Phasen",pickPhases:"Phasen wählen oder ändern",looksH:"Aussehen",light:"Hell",dark:"Dunkel",auto:"System",colorH:"Farbe",otherColor:"Andere Farbe wählen",resetLook:"Auf Standard zurücksetzen",soundH:"Ton und Vibration",vibration:"Vibration",awake:"Bildschirm bleibt an",setKids:"Kinder",optKids:"Kinder",optKidsD:"5 leichte Phasen für Kinder",chipSkipL:"Aussetzen",chipWildL:"Joker",logOpen:"Neuigkeiten ansehen",logH:"Versionshinweise",logNow:"aktuell",rosterNone:"Keine gespeicherten Personen. Hinzugefügte Personen erscheinen hier und lassen sich per Tipp auswählen.",rosterTap:"Gespeicherte Personen (tippen, zum Spiel hinzufügen)",peopleH:"Personen",peopleHint:"Personen, die du zu einem Spiel hinzufügst, bleiben mit Foto und Farbe hier gespeichert. Beim nächsten Spiel fügst du sie mit einem Tipp hinzu.",peopleEmpty:"Noch keine gespeicherten Personen.",sound:"Ton",volume:"Lautstärke",langH:"Sprache",
 backupH:"Sicherung",backupHint:"Wenn du die App löschst, sind auch die Daten weg. Mit einer Sicherung kannst du sie wiederherstellen.",doBackup:"Sicherung erstellen",loadBackup:"Sicherung laden",fileFail:"Wenn die Datei nicht klappt",copyBackup:"Sicherung kopieren",pastePh:"Kopierte Sicherung hier einfügen",readPasted:"Eingefügte Sicherung lesen",
 aboutLine:"10 Phasen Punkteblock · Version {0}<br>Kostenlos und werbefrei. Die Daten bleiben nur auf diesem Handy.",impReady:"<b>Sicherung bereit:</b> {0} Spiele im Verlauf, {1} Spieler. Beim Wiederherstellen werden die aktuellen Daten ersetzt.",restore:"Wiederherstellen",
 back:"← Zurück",whichQ:"Mit welchen Phasen spielen wir?",setsHint:"Die gewählte Liste gilt für das nächste Spiel. Während eines Spiels ändern sich die Phasen nicht.",optStd:"Standard",optStdD:"Klassische 10 Phasen",optHard:"Schwer",optHardD:"Schwerere Phasen für Erwachsene",optMine:"Meine Liste",optMineD:"Schreib die Phasen selbst",
@@ -108,7 +108,7 @@ setStd:"Standard",setHard:"Hard (adults)",setMine:"My list",
 histH:"Past games",histEmpty:"No finished games yet. Finished games are saved here automatically.",rounds:"{0} rounds",scoreLine:"<b>{0}</b> pts · {1}/{2} phases",
 statH:"Player stats",statEmpty:"No data yet. This fills up as games finish.",thPlayer:"Player",thGames:"Games",thWins:"Wins",thAvg:"Avg. pts",thBest:"Best",statNote:"Average and best: total score at game end (lower is better).",
 msgDl:"Backup file downloaded (Downloads folder).",msgDlFail:"Download failed, try Copy backup.",msgCopied:"Backup copied. Paste it somewhere safe.",msgCopyDenied:"Copy permission was denied.",msgCopyFail:"Copy did not work.",msgNotBackup:"This is not a backup of this app.",msgUnread:"Could not read the backup.",msgRestored:"Backup restored.",
-setPhasesH:"Phases",pickPhases:"Choose or change phases",looksH:"Appearance",light:"Light",dark:"Dark",auto:"System",colorH:"Color",otherColor:"Pick another color",resetLook:"Restore default",soundH:"Sound and vibration",vibration:"Vibration",awake:"Screen stays on",chipSkipL:"Skip",chipWildL:"Wild",logOpen:"See what's new",logH:"Release notes",logNow:"current",rosterNone:"No saved people. People you add will be listed here to pick with a tap.",rosterTap:"Saved people (tap to add to the game)",peopleH:"People",peopleHint:"People you add to a game are saved here with their photo and color. Add them again with one tap next game.",peopleEmpty:"No saved people yet.",sound:"Sound",volume:"Volume",langH:"Language",
+setPhasesH:"Phases",pickPhases:"Choose or change phases",looksH:"Appearance",light:"Light",dark:"Dark",auto:"System",colorH:"Color",otherColor:"Pick another color",resetLook:"Restore default",soundH:"Sound and vibration",vibration:"Vibration",awake:"Screen stays on",setKids:"Kids",optKids:"Kids",optKidsD:"5 easy phases for children",chipSkipL:"Skip",chipWildL:"Wild",logOpen:"See what's new",logH:"Release notes",logNow:"current",rosterNone:"No saved people. People you add will be listed here to pick with a tap.",rosterTap:"Saved people (tap to add to the game)",peopleH:"People",peopleHint:"People you add to a game are saved here with their photo and color. Add them again with one tap next game.",peopleEmpty:"No saved people yet.",sound:"Sound",volume:"Volume",langH:"Language",
 backupH:"Backup",backupHint:"If you delete the app, your records are deleted too. With a backup you can restore them.",doBackup:"Back up",loadBackup:"Restore",fileFail:"If the file does not work",copyBackup:"Copy backup",pastePh:"Paste the copied backup here",readPasted:"Read pasted backup",
 aboutLine:"10 Phases Score Pad · Version {0}<br>Free and ad-free. Your data stays on this phone only.",impReady:"<b>Backup ready:</b> {0} games in history, {1} players. Restoring replaces your current data.",restore:"Restore",
 back:"← Back",whichQ:"Which phases shall we play?",setsHint:"The chosen list is used in the next game. Phases do not change during a game.",optStd:"Standard",optStdD:"Classic 10 phases",optHard:"Hard",optHardD:"Harder phases for adults",optMine:"My list",optMineD:"Write your own phases",
@@ -121,7 +121,7 @@ mSame:"same color",mDiff:"all different colors",mRange:"numbers {0}–{1}",mHigh
 };
 function tx(k,a){var s=(L[LANG]&&L[LANG][k]!=null)?L[LANG][k]:(L.tr[k]!=null?L.tr[k]:k);if(a)for(var i=0;i<a.length;i++)s=s.split("{"+i+"}").join(a[i]);return s}
 function detLang(){var l=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();return l.indexOf("tr")===0?"tr":l.indexOf("de")===0?"de":"en"}
-function sl(n){return n==="Standart"?tx("setStd"):n==="Zor (yetişkin)"?tx("setHard"):n==="Benim listem"?tx("setMine"):n}
+function sl(n){return n==="Standart"?tx("setStd"):n==="Zor (yetişkin)"?tx("setHard"):n==="Çocuk"?tx("setKids"):n==="Benim listem"?tx("setMine"):n}
 function applyLang(){
   document.documentElement.lang=LANG;document.title=tx("title");
   var l1=document.getElementById("lt1");if(l1)l1.innerHTML='10 <span style="color:var(--acc)">'+tx("bn1")+'</span>';
@@ -188,7 +188,7 @@ function renderGame(){
   h+='<h2>'+tx("standings",[S.rounds.length])+'</h2><div class="mut" style="margin-bottom:8px">'+tx("tapHint")+'</div>';
   rk.forEach(function(i,pos){
     var f=finished(i);
-    h+='<div class="card row'+(over&&pos===0?' win':'')+'" style="border-left:8px solid '+col(i)+'"><div class="rank">'+(pos+1)+'</div><div style="cursor:pointer;flex:none;position:relative" onclick="openPick('+i+')">'+av(i)+(over&&pos===0?'<span aria-label="winner" style="position:absolute;right:-12px;top:-14px;font-size:38px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))">🏆</span>':'')+'</div><div style="flex:1;min-width:0"><b>'+esc(S.players[i])+'</b><div class="mut">'+(f?tx("allDone"):tx("phaseLine",[phase(i),esc(pname(phase(i)))]))+'</div></div><div class="score">'+total(i)+'</div></div>';
+    h+='<div class="card row'+(over&&pos===0?' win':'')+'" style="border-left:8px solid '+col(i)+'"><div class="rank">'+(pos+1)+'</div><div style="cursor:pointer;flex:none;position:relative" onclick="openPick('+i+')">'+av(i)+(over&&pos===0?'<span aria-label="winner" onclick="event.stopPropagation();fireworks()" style="position:absolute;right:-12px;top:-14px;font-size:38px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))">🏆</span>':'')+'</div><div style="flex:1;min-width:0"><b>'+esc(S.players[i])+'</b><div class="mut">'+(f?tx("allDone"):tx("phaseLine",[phase(i),esc(pname(phase(i)))]))+'</div></div><div class="score">'+total(i)+'</div></div>';
   });
   if(over){
     h+='<div class="card win"><b>'+tx("gameOver")+'</b> '+tx("winnerLine",[esc(S.players[rk[0]])])+'</div>';
@@ -199,7 +199,7 @@ function renderGame(){
       h+='<div class="card" style="border-top:6px solid '+col(i)+'"><div class="row sp"><div class="row" style="gap:10px;cursor:pointer" onclick="openPick('+i+')">'+av(i)+'<b>'+esc(p)+'</b></div><span class="ph">'+tx("phaseN",[phase(i)])+'</span></div>';
       h+='<div class="mut">'+esc(pname(phase(i)))+'</div>'+exHtml(PH()[phase(i)-1]);
       h+='<div class="row" style="margin-top:8px"><input type="number" inputmode="numeric" min="0" value="'+d.s+'" onfocus="var e=this;setTimeout(function(){e.select()},0)" onclick="this.select()" oninput="if(/^0[0-9]/.test(this.value))this.value=this.value.replace(/^0+/,\'\');setS('+i+',this.value)" aria-label="'+tx("points")+'"><button class="sm" onclick="clr('+i+')">0</button></div>';
-      h+='<div class="chips" style="gap:8px">'+[[5,"1–9","","#2f6fd6"],[10,"10–12","","#3f9a4a"],[15,"⊘",tx("chipSkipL"),"#4b5563"],[25,"★",tx("chipWildL"),"linear-gradient(135deg,#d64545,#e8b923 35%,#3f9a4a 65%,#2f6fd6)"]].map(function(c){return'<button class="mk" style="background:'+c[3]+'" onclick="add('+i+','+c[0]+')"><b>'+c[1]+'</b><small>'+c[2]+'</small><i>+'+c[0]+'</i></button>'}).join('')+'</div>';
+      h+='<div class="chips" style="gap:10px">'+[[5,"1–9","+5","#2f6fd6"],[10,"10–12","+10","#3f9a4a"],[15,"⊘",tx("chipSkip"),"#4b5563"],[25,"★",tx("chipWild"),"linear-gradient(135deg,#d64545,#e8b923 35%,#3f9a4a 65%,#2f6fd6)"]].map(function(c){return'<button class="kw" onclick="add('+i+','+c[0]+')"><span class="kc" style="background:'+c[3]+'">'+c[1]+'</span><span>'+c[2]+'</span></button>'}).join('')+'</div>';
       h+='<label class="chk"><input type="checkbox" '+(d.d?'checked':'')+' onchange="setD('+i+',this.checked)"> '+tx("phaseDone")+'</label></div>';
     });
     h+='<button class="p" style="width:100%" onclick="endRound()">'+tx("saveRound")+'</button>';
@@ -239,7 +239,7 @@ function clr(i){draft[i].s=0;render()}
 function endRound(){
   var r={};
   S.players.forEach(function(_,i){r[i]={s:draft[i].s,d:draft[i].d}});
-  S.rounds.push(r);resetDraft();if(gameOver()&&!S.saved){addHist();S.saved=true;vib([80,60,80,60,200]);snd("fanfare")}else{vib(40);snd("ok")}save();render();window.scrollTo(0,0);
+  S.rounds.push(r);resetDraft();if(gameOver()&&!S.saved){addHist();S.saved=true;vib([80,60,80,60,200]);fireworks()}else{vib(40);snd("ok")}save();render();window.scrollTo(0,0);
 }
 function undo(){snd("undo");S.rounds.pop();if(S.saved&&!gameOver()){H=H.filter(function(h){return h.id!==S.savedId});saveH();S.saved=false}resetDraft();save();render()}
 function newGame(keep){
@@ -249,7 +249,7 @@ function newGame(keep){
   S.saved=false;S.rounds=[];snap();if(!keep){S.players=[];S.photos=[];S.colors=[];S.started=false}
   resetDraft();save();render();
 }
-var VER="1.8.0";
+var VER="1.9.0";
 var WL=null;
 function wake(){try{if(!SET.awake||!navigator.wakeLock||document.visibilityState!=="visible"||WL)return;navigator.wakeLock.request("screen").then(function(l){WL=l;l.addEventListener("release",function(){WL=null})}).catch(function(){})}catch(e){}}
 function unwake(){try{if(WL){WL.release();WL=null}}catch(e){}}
@@ -331,7 +331,7 @@ function applyImp(){
   IMP=null;save();saveH();saveSet();resetDraft();MSG=tx("msgRestored");V="set";render();
 }
 function setVib(c){SET.vib=c;saveSet();if(c)vib(30)}
-function normSet(o){var d={vib:true,snd:true,vol:60,theme:"light",accent:"",set:"std",lang:detLang(),awake:true};if(o){d.awake=o.awake!==false;d.lang=["tr","de","en"].indexOf(o.lang)>-1?o.lang:detLang();d.vib=o.vib!==false;d.snd=o.snd!==false;var v=parseInt(o.vol,10);d.vol=v>=0&&v<=100?v:60;d.theme=["light","dark","auto"].indexOf(o.theme)>-1?o.theme:"light";d.accent=/^#[0-9a-f]{6}$/i.test(o.accent||"")?o.accent.toLowerCase():"";d.set=/^(std|hard|c\d+)$/.test(o.set||"")?o.set:"std"}return d}
+function normSet(o){var d={vib:true,snd:true,vol:60,theme:"light",accent:"",set:"std",lang:detLang(),awake:true};if(o){d.awake=o.awake!==false;d.lang=["tr","de","en"].indexOf(o.lang)>-1?o.lang:detLang();d.vib=o.vib!==false;d.snd=o.snd!==false;var v=parseInt(o.vol,10);d.vol=v>=0&&v<=100?v:60;d.theme=["light","dark","auto"].indexOf(o.theme)>-1?o.theme:"light";d.accent=/^#[0-9a-f]{6}$/i.test(o.accent||"")?o.accent.toLowerCase():"";d.set=/^(std|hard|kids|c\d+)$/.test(o.set||"")?o.set:"std"}return d}
 function h2r(h){h=h.replace("#","");return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
 function r2h(r){return"#"+r.map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
 function mixc(a,b,t){var A=h2r(a),B=h2r(b);return r2h(A.map(function(x,i){return Math.round(x+(B[i]-x)*t)}))}
@@ -371,6 +371,7 @@ function snd(k){
   }catch(e){}
 }
 var CHG=[
+{v:"1.9.0",tr:["Puan düğmeleri gerçek küçük kart şeklinde (1–9, 10–12, Atla, Joker)","Oyun bitince havai fişek gösterisi ve efekt sesi; kupaya dokunarak tekrar izlenir","Yeni Çocuk faz seti: 5 basit faz, oyun 5. fazda biter"],de:["Punkte-Tasten als echte kleine Karten (1–9, 10–12, Aussetzen, Joker)","Feuerwerk mit Effektsound am Spielende; Tippen auf den Pokal spielt es erneut ab","Neue Kinder-Phasenliste: 5 einfache Phasen, das Spiel endet nach Phase 5"],en:["Score buttons as real little cards (1–9, 10–12, Skip, Wild)","Fireworks show with sound effects at game end; tap the trophy to replay","New Kids phase set: 5 simple phases, the game ends after phase 5"]},
 {v:"1.8.0",tr:["Puan kutusuna dokununca sayı seçilir, üzerine yazabilirsin","Kazanan oyuncunun yanında altın kupa ve kutlama müziği","Zor fazlarda \"11 ve üstü\" artık \"10 ve üstü\"","Puan düğmeleri minik kart olarak","Sürüm notları (bu ekran)"],de:["Beim Antippen des Punktefelds wird die Zahl markiert, du kannst sie überschreiben","Goldener Pokal neben dem Gewinner und Siegesmusik","Bei den schweren Phasen gilt „11 und höher“ jetzt als „10 und höher“","Punkte-Tasten als kleine Karten","Versionshinweise (dieser Bildschirm)"],en:["Tapping the points box selects the number so you can type over it","Golden trophy next to the winner and a victory tune","In the hard phases \"11 or higher\" is now \"10 or higher\"","Score buttons shown as mini cards","Release notes (this screen)"]},
 {v:"1.7.1",tr:["Kayıtlı kişiler listesi her zaman görünür","Eski oyunlardaki kişiler rehbere eklenir"],de:["Liste gespeicherter Personen immer sichtbar","Personen aus früheren Spielen werden übernommen"],en:["Saved-people list is always visible","People from earlier games are added to it"]},
 {v:"1.7.0",tr:["Kişi rehberi: fotoğraf ve renkler kaydedilir, oyun kurarken tek dokunuşla eklenir","Ayarlar'da Kişiler bölümü, rehber yedeğe dahil"],de:["Personenliste: Foto und Farbe werden gespeichert und beim Spielstart mit einem Tipp hinzugefügt","Bereich „Personen“ in den Optionen, in der Sicherung enthalten"],en:["People list: photo and color are saved and added with one tap when setting up a game","People section in Settings, included in backups"]},
@@ -384,6 +385,38 @@ var CHG=[
 {v:"1.0.0",tr:["İlk sürüm: puan ve faz takibi, kazananın belirlenmesi"],de:["Erste Version: Punkte und Phasen, Gewinner wird ermittelt"],en:["First version: score and phase tracking, winner detection"]}
 ];
 function renderLog(){var h='<button class="sm" onclick="go(\'set\')">'+tx("back")+'</button><h2>'+tx("logH")+'</h2>';CHG.forEach(function(c){h+='<div class="card"><b>'+c.v+(c.v===VER?' · '+tx("logNow"):'')+'</b><ul style="margin:8px 0 0;padding-left:20px">'+(c[LANG]||c.tr).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'});document.getElementById("app").innerHTML=h;window.scrollTo(0,0)}
+var FW={raf:0};
+function fireworks(){
+  try{
+    var cv=document.getElementById("fw");if(!cv){cv=document.createElement("canvas");cv.id="fw";cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;z-index:60;pointer-events:none";document.body.appendChild(cv)}
+    if(FW.raf)cancelAnimationFrame(FW.raf);
+    var dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
+    var cols=["#ff4d4d","#ffd447","#4dd0ff","#6dff7a","#ff8cf0","#ffa64d","#ffffff"],N=9,rk=[],ps=[],t0=performance.now();
+    for(var i=0;i<N;i++)rk.push({t:i*650+Math.random()*250,x:W*(.12+.76*Math.random()),ty:H*(.12+.38*Math.random()),c:cols[Math.floor(Math.random()*cols.length)],done:false});
+    if(SET.snd&&SET.vol>0){
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+      var v=SET.vol/100,b0=AC.currentTime+.05,nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=nb.getChannelData(0);for(var j=0;j<d.length;j++)d[j]=Math.random()*2-1;
+      var burst=function(t,dur,type,f,pk){var s=AC.createBufferSource();s.buffer=nb;var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(Math.max(.0002,pk*v),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(t,Math.random()*.5);s.stop(t+dur+.05)};
+      rk.forEach(function(r){
+        var t=b0+r.t/1000,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(1900,t+.6);g.gain.setValueAtTime(.0002,t);g.gain.exponentialRampToValueAtTime(.05*v+.0002,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.65);
+        burst(t+.6,.7,"lowpass",450,.9);
+        for(var k=0;k<14;k++)burst(t+.65+Math.random()*.9,.04,"highpass",3500,.25);
+      });
+    }
+    var step=function(now){
+      var t=now-t0;x.clearRect(0,0,W,H);
+      rk.forEach(function(r){
+        if(t<r.t||r.done)return;var u=(t-r.t)/600;
+        if(u<1){var y=H-(H-r.ty)*(1-Math.pow(1-u,2));x.globalAlpha=1;x.fillStyle="#fff";x.beginPath();x.arc(r.x,y,2.5,0,6.3);x.fill();x.globalAlpha=.35;x.beginPath();x.arc(r.x,y+10,2,0,6.3);x.fill()}
+        else{r.done=true;for(var k=0;k<80;k++){var an=Math.random()*6.283,sp=1.2+Math.random()*3.6;ps.push({x:r.x,y:r.ty,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,l:1,c:Math.random()<.2?"#ffffff":r.c})}}
+      });
+      ps.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vx*=.985;q.vy=q.vy*.985+.045;q.l-=.012;if(q.l>0){x.globalAlpha=Math.max(0,q.l);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,2.4*q.l+.6,0,6.3);x.fill()}});
+      ps=ps.filter(function(q){return q.l>0});
+      if(t<N*650+3200||ps.length){FW.raf=requestAnimationFrame(step)}else{FW.raf=0;if(cv.parentNode)cv.parentNode.removeChild(cv)}
+    };
+    FW.raf=requestAnimationFrame(step);
+  }catch(e){}
+}
 function setSnd(c){SET.snd=c;saveSet();if(c)snd("ok")}
 function setVol(v){SET.vol=parseInt(v,10)||0;saveSet();snd("tick")}
 function renderSet(){
@@ -408,7 +441,8 @@ function G(t,n,c){return{t:t,n:n,c:c||"any",lo:1,hi:12,par:"any"}}
 function GX(t,n,c,lo,hi,par){return{t:t,n:n,c:c||"any",lo:lo||1,hi:hi||12,par:par||"any"}}
 var STD=[{g:[G("set",3),G("set",3)]},{g:[G("set",3),G("run",4,"same")]},{g:[G("set",4),G("run",4,"same")]},{g:[G("run",7)]},{g:[G("run",8)]},{g:[G("run",9)]},{g:[G("set",4),G("set",4)]},{g:[G("free",7,"same")]},{g:[G("set",5),G("set",2)]},{g:[G("set",5),G("set",3)]}];
 var HARD=[{g:[GX("set",3,"diff"),GX("set",3,"diff")]},{g:[G("set",3),G("run",4,"same")]},{g:[G("set",4),G("run",5,"same")]},{g:[GX("free",5,"any",10,12),GX("run",4,"any",1,5)]},{g:[G("run",8,"same")]},{g:[GX("set",4,"diff"),GX("set",4,"diff")]},{g:[GX("free",5,"same",1,12,"even"),G("set",3)]},{g:[GX("free",7,"same",1,6)]},{g:[G("set",5),G("run",3,"same")]},{g:[G("set",4),G("run",6,"same")]}];
-var BUILTIN=[{id:"std",name:"Standart",phases:STD,b:1},{id:"hard",name:"Zor (yetişkin)",phases:HARD,b:1}];
+var KIDS=[{g:[G("set",2),G("set",2)]},{g:[G("set",3)]},{g:[G("run",4)]},{g:[G("free",5,"same")]},{g:[G("run",5)]}];
+var BUILTIN=[{id:"std",name:"Standart",phases:STD,b:1},{id:"hard",name:"Zor (yetişkin)",phases:HARD,b:1},{id:"kids",name:"Çocuk",phases:KIDS,b:1}];
 function cleanG(g){g=g||{};var t=["set","run","free"].indexOf(g.t)>-1?g.t:"set";var lo=Math.min(12,Math.max(1,parseInt(g.lo,10)||1)),hi=Math.min(12,Math.max(1,parseInt(g.hi,10)||12));if(lo>hi){var x=lo;lo=hi;hi=x}var lim=t==="set"?[2,8]:t==="run"?[3,12]:[2,10];var n=Math.min(lim[1],Math.max(lim[0],parseInt(g.n,10)||3));return{t:t,n:n,c:["any","same","diff"].indexOf(g.c)>-1?g.c:"any",lo:lo,hi:hi,par:t==="run"?"any":(["any","even","odd"].indexOf(g.par)>-1?g.par:"any")}}
 function cleanP(p){var gs=(p&&Array.isArray(p.g)?p.g:[]).slice(0,3).map(cleanG);if(!gs.length)gs=[cleanG({})];return{g:gs}}
 function cleanSet(x){x=x||{};var ph=(Array.isArray(x.phases)?x.phases:[]).slice(0,12).map(cleanP);if(!ph.length)ph=JSON.parse(JSON.stringify(STD));return{id:/^c\d+$/.test(x.id||"")?x.id:"c"+Date.now()+Math.floor(Math.random()*1000),name:String(x.name||"Faz seti").slice(0,30),phases:ph}}
@@ -456,7 +490,7 @@ function warns(p){
 }
 var ED={pi:0,from:"game",pend:""};
 function mine(){if(!SETS.length){SETS.push({id:"c1",name:"Benim listem",phases:JSON.parse(JSON.stringify(STD))});saveSets()}SETS[0].name="Benim listem";return SETS[0]}
-function activeSet(){var a=SET.set;if(a==="hard")return BUILTIN[1];if(/^c\d+$/.test(a||""))return mine();return BUILTIN[0]}
+function activeSet(){var a=SET.set;if(a==="hard")return BUILTIN[1];if(a==="kids")return BUILTIN[2];if(/^c\d+$/.test(a||""))return mine();return BUILTIN[0]}
 function snap(){var a=activeSet();S.phases=JSON.parse(JSON.stringify(a.phases));S.setName=a.name}
 function isOn(id){return id==="mine"?/^c\d+$/.test(SET.set||""):SET.set===id}
 function openSets(f){ED.from=f;go("sets")}
@@ -491,7 +525,7 @@ function stp(l,v,d,i){return'<div class="row sp" style="margin-top:8px"><span>'+
 function renderSets(){
   var a=activeSet();
   var h='<button class="sm" onclick="go(ED.from||\'game\')">'+tx("back")+'</button><h2>'+tx("whichQ")+'</h2><div class="mut" style="margin-bottom:10px">'+tx("setsHint")+'</div>';
-  [["std",tx("optStd"),tx("optStdD")],["hard",tx("optHard"),tx("optHardD")],["mine",tx("optMine"),tx("optMineD")]].forEach(function(o){
+  [["std",tx("optStd"),tx("optStdD")],["hard",tx("optHard"),tx("optHardD")],["kids",tx("optKids"),tx("optKidsD")],["mine",tx("optMine"),tx("optMineD")]].forEach(function(o){
     var on=isOn(o[0]);
     h+='<button class="opt'+(on?' sel':'')+'" onclick="useSet(\''+o[0]+'\')"><b>'+(on?'✓ ':'')+o[1]+'</b><span class="mut">'+o[2]+'</span></button>';
   });
